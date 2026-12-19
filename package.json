@@ -9,9 +9,9 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/AtmanTest/prep-entretien-bforbank-qa.git"
+    "url": "git+https://github.com/AtmanTest/prep-entretien-bforbank-qa-flash.git"
   },
-  "homepage": "https://atmantest.github.io/prep-entretien-bforbank-qa/",
+  "homepage": "https://atmantest.github.io/prep-entretien-bforbank-qa-flash/",
   "license": "UNLICENSED",
   "devDependencies": {
     "playwright": "^1.66.1"
