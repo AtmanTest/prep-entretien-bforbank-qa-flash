@@ -4,7 +4,7 @@ Fiche de préparation interactive pour l'entretien **QA Agile Front Épargne** (
 
 Version 2 du dossier : elle reprend la v1 (questions de la commerciale réécrites et ancrées sur le CV, lecture exigence par exigence de la fiche de poste, métier de l'épargne vérifié) et y ajoute des mises en situation, un examen blanc chronométré avec enregistrement vocal local, une répétition espacée type Leitner, un éditeur des mentions « ✎ à personnaliser », un thème clair, un mode hors-ligne et une vérification automatique du contenu.
 
-**GitHub Pages :** https://atmantest.github.io/prep-entretien-bforbank-qa/
+**GitHub Pages :** https://atmantest.github.io/prep-entretien-bforbank-qa-flash/
 **Mémo imprimable :** `memo-recto-verso.pdf` (recto : règles + déroulé + taxi ; verso : épargne + pièges + questions) — ou `memo.html` à imprimer.
 
 ## Ce que contient le site
