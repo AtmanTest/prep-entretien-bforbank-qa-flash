@@ -5,7 +5,8 @@
   "description": "Fiche de préparation d'entretien BforBank — QA Agile Front Épargne. Site statique sans build ; ce package ne sert qu'aux tests (npm run validate, npm test).",
   "scripts": {
     "validate": "node scripts/validate.mjs",
-    "test": "node tests/site.test.mjs"
+    "test": "node tests/site.test.mjs",
+    "pdf": "node scripts/make-pdf.mjs"
   },
   "repository": {
     "type": "git",

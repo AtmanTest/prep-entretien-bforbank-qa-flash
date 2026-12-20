@@ -316,7 +316,7 @@ Object.assign(window.PREP, {
     {
       id: "q-ia-test", theme: "ia",
       q: "As-tu déjà testé une fonctionnalité qui utilise l'IA ? Comment testerais-tu une fonctionnalité d'IA chez nous ?",
-      short: "« Oui, une brique de détection d'images chez Profil Technology, à une époque où on ne parlait pas encore d'IA générative. Et je sais ce qui change : on ne teste plus une règle déterministe, on teste un comportement probabiliste. »",
+      short: "« Oui : une brique de détection d'images chez Profil Technology, à une époque où personne ne parlait encore d'IA générative. Et je sais ce qui change tout : on ne teste plus une règle déterministe, on teste un comportement probabiliste. »",
       points: [
         "<b>Mon expérience</b> : chez Profil Technology (2011–2016), recette de la brique de détection d'images de Witigo, fondée sur des approches d'IA précoces — le filtrage reposait sur la classification d'images.",
         "<b>Ce qu'on y teste</b> : la qualité du classement sur un jeu de données étiqueté — taux de bonne détection, <b>faux positifs</b> (image saine bloquée) et <b>faux négatifs</b> (image interdite acceptée), la robustesse aux cas limites (image floue, autre langue, autre catégorie), et la stabilité dans le temps.",
@@ -330,7 +330,7 @@ Object.assign(window.PREP, {
     {
       id: "q-equipe", theme: "ia",
       q: "Comment était composée ton équipe ? Testais-tu le web, le mobile et le back ? Sur quelle fonctionnalité majeure as-tu travaillé ?",
-      short: "« Chez Accor, une squad produit complète autour du parcours de réservation ; je testais les apps iOS et Android et, par les échanges API, je descendais jusqu'au back. Ma fonctionnalité majeure : le parcours de réservation et le paiement multi-devises. »",
+      short: "« Chez Accor, une squad produit complète, autour du parcours de réservation. Je testais les applis iOS et Android. Et par les échanges API, je descendais jusqu'au back. Ma fonctionnalité de prédilection : la réservation, et son paiement multi-devises. »",
       points: [
         "<b>Accor</b> : squad « parcours de réservation » — PO, développeurs iOS, Android et backend, QA, Scrum Master ; moi comme Mobile QA Lead. Product management côté client. <span class='todo'>complète avec les effectifs exacts dont tu te souviens.</span>",
         "<b>BRED</b> : équipe projet autour de la facturation électronique — comptabilité (métier), DSI (propriétaire des données), Business Analysts, développeurs, QA — en Agile / Scrum.",
@@ -386,7 +386,7 @@ Object.assign(window.PREP, {
     {
       id: "q-epargne", theme: "ia",
       q: "Que connais-tu des produits d'épargne : Livret A, LDDS, plafonds, versements ? Comment abordes-tu le métier bancaire ? Utilises-tu une banque en ligne ou BforBank ?",
-      short: "« Je connais les règles de l'épargne réglementée : Livret A plafonné à 22 950 €, LDDS à 12 000 €, LEP à 10 000 €, taux fixés par l'État — 1,7 % pour le Livret A et le LDDS depuis août 2026, 2,5 % pour le LEP. Et j'aborde la banque par ses règles : contrôle, traçabilité, conformité. »",
+      short: "« Je connais les règles de l'épargne réglementée par cœur. Livret A : plafond 22 950 €. LDDS : 12 000 €. LEP : 10 000 €. Les taux sont fixés par l'État : 1,7 % pour le Livret A et le LDDS depuis août 2026, 2,5 % pour le LEP. Et j'aborde la banque par ses règles : contrôle, traçabilité, conformité. »",
       points: [
         "<b>Livret A</b> : 22 950 € de versements hors intérêts capitalisés, un seul par personne (contrôle de l'administration fiscale à l'ouverture), exonéré d'impôt et de prélèvements sociaux, versements et retraits libres (chez BforBank : minimum 10 € par opération, solde minimum 10 €, virements uniquement).",
         "<b>LDDS</b> : même fonctionnement, plafond 12 000 €, financement de la transition écologique et des PME.",
@@ -416,7 +416,7 @@ Object.assign(window.PREP, {
     {
       id: "q-motivation", theme: "ia",
       q: "Pourquoi BforBank ? Pourquoi ce poste de QA Agile Front Épargne ?",
-      short: "« Trois choses : le métier de l'épargne, avec des règles concrètes et vérifiables ; une squad produit où le QA porte les E2E et participe aux 3 Amigos ; et une attente sur la méthode et l'IA, qui est exactement ce que je fais depuis trois ans. »",
+      short: "« Trois choses. Le métier de l'épargne : des règles concrètes, vérifiables. Une squad produit : le QA y porte les E2E et participe aux 3 Amigos. Et le chantier de l'IA : c'est exactement ce que je fais depuis trois ans. »",
       points: [
         "<b>Le produit</b> : l'épargne est un métier de règles — plafonds, versements, clôture, dates de valeur — c'est ce que j'aime tester car cela se démontre par des faits.",
         "<b>La banque</b> : BforBank, banque en ligne du groupe Crédit Agricole créée en 2009, et vous êtes en pleine évolution de votre positionnement et de vos parcours : il y a un chantier à accompagner.",
@@ -444,7 +444,7 @@ Object.assign(window.PREP, {
     {
       id: "q-apprentissage", theme: "ia",
       q: "Comment t'y prends-tu pour apprendre un outil ou un domaine que tu ne connais pas ? Comment as-tu appris le mobile natif ?",
-      short: "« Je commence par le vocabulaire et une démonstration, puis je rejoue un cas réel de bout en bout. Pour le mobile, j'ai appris en le testant : TestFlight, BrowserStack, Crashlytics, Charles Proxy — sur de vrais parcours. »",
+      short: "« Trois temps. D'abord le vocabulaire. Puis une démonstration. Puis je rejoue un cas réel, de bout en bout. C'est comme ça que j'ai appris le mobile : TestFlight, BrowserStack, Crashlytics, Charles Proxy. »",
       points: [
         "<b>Méthode</b> : lire la documentation du vocabulaire (10 minutes), observer une démonstration d'une personne qui maîtrise, refaire un cas simple soi-même, puis relire la documentation en situation.",
         "<b>Apprendre en faisant</b> : je ne me considère formé à un outil que quand j'ai créé un cas de test, exécuté une campagne et ouvert une anomalie avec.",

@@ -180,3 +180,12 @@
   .exam-hist-row { grid-template-columns: 1fr auto; }
   .exam-hist-bar { display: none; }
 }
+
+/* ============================================================
+   MOUVEMENT SUPPRIMÉ (demande utilisateur : rien qui monte
+   ni qui descend). La nav et les onglets vont au point, nets.
+   ============================================================ */
+html { scroll-behavior: auto; }
+.btn:hover { transform: none; }
+/* redéfinition : le fondu devient une pure opacité, sans saut vertical */
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }

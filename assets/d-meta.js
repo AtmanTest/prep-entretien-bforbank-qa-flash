@@ -51,7 +51,7 @@ Object.assign(window.PREP, {
       when: "Dès les présentations",
       goal: "Te situer en trois phrases : métier, ancienneté, secteurs. Puis rendre la parole au client.",
       eval: "Clarté, capacité à synthétiser, ce que tu choisis de mettre en avant.",
-      say: "« Bonjour, je suis Thasin Jahangir, ingénieur QA. J'ai 15 ans de tests logiciels : trois ans chez BRED Banque Populaire sur la recette fonctionnelle bancaire, et trois ans et demi chez Accor comme lead QA mobile sur des applications iOS et Android déployées dans plus de 100 pays. Je travaille sur le web, le mobile et les API. Je vous laisse présenter le besoin ; je détaillerai ensuite les missions les plus proches. »",
+      say: "« Mon parcours tient en trois époques. Première époque : l'éditeur. De 2007 à 2016, chez Profil Technology, près de dix ans. Je teste Witigo, le contrôle parental, sur Windows, macOS et Android. Plans de test, non-régression, support niveau 3. Deuxième époque : la structuration. De 2016 à 2019. Vinci sur SAP BPC, Visiodent dans la santé, puis Oodrive, le cloud souverain. Là, je structure la QA de trois produits. Troisième époque : la banque et le mobile. En 2019, Accor, lead QA mobile : trois ans et demi sur les applis de réservation iOS et Android, dans plus de cent pays. D'avril 2023 à mai 2026, BRED Banque Populaire : la recette d'un outil de facturation électronique. Cas de test sous Xray, contrôles SQL Oracle, en équipe agile. Retenez trois mots : web, mobile, API. Je commence par la mission la plus proche de votre besoin : Accor, le mobile ; puis BRED, la banque. »",
       tips: [
         "20 secondes maximum : le client a envie de parler de son projet.",
         "Les deux chiffres à retenir : <b>3 ans en banque (BRED)</b> et <b>3 ans et demi en mobile (Accor)</b>.",
@@ -140,7 +140,7 @@ Object.assign(window.PREP, {
       when: "Fin de l'entretien",
       goal: "Redire ton intérêt avec leurs mots, poser tes deux dernières questions, parler des prochaines étapes.",
       eval: "Motivation réelle, projection dans la mission, qualité du dernier échange.",
-      say: "« Cette mission m'intéresse pour trois raisons : le métier de l'épargne, avec des règles de gestion concrètes — plafonds, versements, clôture — ; une squad produit complète dans laquelle je peux porter la recette et les scénarios de bout en bout ; et une attente forte sur la méthode et l'outillage, y compris sur l'IA, ce que je fais depuis trois ans. Quelles sont les prochaines étapes et quand souhaitez-vous un démarrage ? »",
+      say: "« Cette mission m'intéresse pour trois raisons. Un : le métier de l'épargne. Plafonds, versements, intérêts — des règles concrètes, et j'aime les tester parce qu'elles se prouvent. Deux : la squad. Un QA qui participe aux 3 Amigos, qui challenge les US, qui porte le bout-en-bout : c'est ma façon de travailler, depuis Accor et BRED. Trois : la méthode. L'outillage, la communauté, l'IA — je l'ai déjà fait. Je peux le refaire chez vous. Quelles sont les prochaines étapes ? »",
       tips: [
         "Glisse une dernière preuve d'écoute : reprends le nom d'un outil ou d'un produit cité par le client.",
         "Deux questions te restent : « Quel est aujourd'hui votre principal point de douleur sur la recette ? » et « Comment se passe l'arrivée d'un consultant dans la squad ? »",

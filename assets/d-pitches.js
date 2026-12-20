@@ -13,7 +13,7 @@ Object.assign(window.PREP, {
         {
           label: "À dire",
           type: "say",
-          text: "« Mon parcours tient en trois époques. De 2007 à 2016, chez Profil Technology, un éditeur de logiciels : je teste Witigo, une gamme de contrôle parental sur Windows, macOS et Android, du plan de test à la non-régression et au support niveau 3. De 2016 à 2019, je passe par Vinci sur SAP BPC, Visiodent dans la santé et surtout Oodrive, le cloud souverain, où je structure la pratique QA de trois produits. En 2019, je rejoins Accor comme lead QA mobile : trois ans et demi sur les applications de réservation iOS et Android, déployées dans plus de 100 pays. Puis, d'avril 2023 à mai 2026, je suis chez BRED Banque Populaire sur la recette IT d'un outil de facturation électronique : cas de test et cahiers de recette sous Xray, contrôles SQL de reprise de données, en agile. Je travaille donc sur le web, le mobile et l'API. Je commence par la mission la plus proche de votre besoin : Accor pour le mobile et les parcours, puis BRED pour la banque. »"
+          text: "« Mon parcours tient en trois époques. Première époque : l'éditeur. De 2007 à 2016, chez Profil Technology, près de dix ans. Je teste Witigo, le contrôle parental, sur Windows, macOS et Android. Plans de test, non-régression, support niveau 3. Deuxième époque : la structuration. De 2016 à 2019. Vinci sur SAP BPC, Visiodent dans la santé, puis Oodrive, le cloud souverain. Là, je structure la QA de trois produits. Troisième époque : la banque et le mobile. En 2019, Accor, lead QA mobile : trois ans et demi sur les applis de réservation iOS et Android, dans plus de cent pays. D'avril 2023 à mai 2026, BRED Banque Populaire : la recette d'un outil de facturation électronique. Cas de test sous Xray, contrôles SQL Oracle, en équipe agile. Retenez trois mots : web, mobile, API. Je commence par la mission la plus proche de votre besoin : Accor, le mobile ; puis BRED, la banque. »"
         },
         {
           label: "Points de passage (si tu perds le fil)",
@@ -35,6 +35,11 @@ Object.assign(window.PREP, {
       title: "Accor — Mobile QA Lead, parcours de réservation iOS & Android",
       when: "Étape 4 · en premier, car c'est le plus proche du poste (mobile + API + E2E)",
       blocks: [
+        {
+          label: "Accroche à dire (30 s, le socle à connaître)",
+          type: "say",
+          text: "« Accor : les applis de réservation iOS et Android, dans plus de cent pays. J'en étais le lead QA mobile, trois ans et demi. Je concevais les cas de bout en bout. Je testais sur appareils réels et BrowserStack. J'analysais le réseau sous Charles Proxy. Et je portais le Go/NoGo. Mon territoire de prédilection : le paiement multi-devises. »"
+        },
         {
           label: "1 · Contexte et équipe",
           type: "list",
@@ -113,6 +118,11 @@ Object.assign(window.PREP, {
       when: "Étape 4 · en deuxième, pour la banque, le back et l'IA",
       blocks: [
         {
+          label: "Accroche à dire (30 s, le socle à connaître)",
+          type: "say",
+          text: "« BRED : le projet de facturation électronique, B2B et B2C. J'y ai fait trois ans de recette IT. Cas de test et cahiers de recette sous Xray. Contrôles SQL Oracle sur les reprises de données : volumétrie, agrégats, bonne source. Et l'IA en assistante : brouillon de cas, Gherkin, requêtes de contrôle — toujours vérifiés contre la spécification. »"
+        },
+        {
           label: "1 · Contexte et équipe",
           type: "list",
           items: [
@@ -189,6 +199,11 @@ Object.assign(window.PREP, {
       when: "Étape 4 · seulement si l'entretien respire ; sinon 30 s dans l'intro",
       blocks: [
         {
+          label: "Accroche à dire (20 s)",
+          type: "say",
+          text: "« Oodrive : le cloud souverain, trois produits critiques. J'y ai structuré la pratique QA. Plans de test, critères d'entrée et de sortie, workflow des anomalies sous Jira et Zephyr, automatisation Ranorex pour la non-régression. »"
+        },
+        {
           label: "Contexte",
           type: "list",
           items: [
@@ -255,7 +270,7 @@ Object.assign(window.PREP, {
         {
           label: "À dire",
           type: "say",
-          text: "« Cette mission m'intéresse pour trois raisons. Le métier de l'épargne : des règles de gestion concrètes — plafonds, versements, clôture — que j'aime tester parce qu'elles se démontrent. La squad : un QA qui participe aux 3 Amigos, qui challenge les US et qui porte les scénarios de bout en bout, c'est ma façon de travailler depuis Accor et BRED. Et enfin la méthode : contribuer à l'outillage et à la communauté, y compris sur l'IA, c'est quelque chose que j'ai déjà fait et que je peux recommencer. Quelles sont les prochaines étapes ? »"
+          text: "« Cette mission m'intéresse pour trois raisons. Un : le métier de l'épargne. Plafonds, versements, intérêts — des règles concrètes, et j'aime les tester parce qu'elles se prouvent. Deux : la squad. Un QA qui participe aux 3 Amigos, qui challenge les US, qui porte le bout-en-bout : c'est ma façon de travailler, depuis Accor et BRED. Trois : la méthode. L'outillage, la communauté, l'IA — je l'ai déjà fait. Je peux le refaire chez vous. Quelles sont les prochaines étapes ? »"
         },
         {
           label: "Tes deux dernières questions",

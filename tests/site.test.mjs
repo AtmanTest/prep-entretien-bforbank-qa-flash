@@ -58,6 +58,13 @@ try {
   await page.locator("#qa-list details.qa summary").first().click();
   ok(await page.locator("#qa-list details.qa[open]").count() === 1, "question s'ouvre au clic");
 
+  // design statique + pitchs mémorisables
+  ok(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior) === "auto", "aucun défilement animé (scroll direct)");
+  await page.click('#pitch-tabs [data-p="accor"]');
+  ok(await page.evaluate(() => [...document.querySelectorAll(".pitch.on .speak")].some(s => s.textContent.includes("Accor : les applis de réservation"))), "pitch Accor : accroche 30 s en tête");
+  await page.click('#pitch-tabs [data-p="intro"]');
+  ok(await page.evaluate(() => [...document.querySelectorAll(".pitch.on .speak")].some(s => s.textContent.includes("Retenez trois mots : web, mobile, API"))), "présentation 1 min : version rythmée");
+
   // flashcards Leitner : révéler, classer, progression
   const before = await page.evaluate(() => localStorage.getItem("bforprep.v2.cards"));
   await page.click("#t-reveal");

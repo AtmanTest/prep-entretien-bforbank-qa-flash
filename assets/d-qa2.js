@@ -20,7 +20,7 @@ window.PREP = window.PREP || {};
     {
       id: "q-sit-souscription", theme: "situations",
       q: "Comment testeriez-vous chez nous un parcours de souscription Livret A, de la page d'ouverture jusqu'au compte visible sur le tableau de bord ?",
-      short: "« Je le teste comme un parcours métier, pas comme un écran : d'abord les règles — unicité, identité, versement initial, plafond — ensuite le front, puis la cohérence avec ce que renvoie le back, et enfin la persistance du compte partout où il doit apparaître. »",
+      short: "« Je le teste comme un parcours métier, pas comme un écran. Dans l'ordre. Un : les règles — unicité, identité, versement initial, plafond. Deux : le front. Trois : la cohérence avec le back. Quatre : la persistance — le compte doit apparaître partout. »",
       points: [
         "<b>Avant de toucher au clavier</b> : lire la US et ses critères d'acceptation, lister les règles métier applicables (unicité du Livret A par personne, versement minimal de 10 €, plafond de 22 950 € intérêts compris, éligibilité) et les soumettre en 3 Amigos.",
         "<b>Cas passants</b> : ouverture simple depuis un profil client éligible ; vérification écran par écran (validation de formulaire, récapitulatif, consentement) puis confirmation avec numéro de compte crédible.",
@@ -66,7 +66,7 @@ window.PREP = window.PREP || {};
     {
       id: "q-sit-urgence", theme: "situations",
       q: "À deux heures d'une mise en production, une régression est détectée. Que faites-vous ?",
-      short: "« D'abord contenir : qualifier en quelques minutes si elle touche le parcours critique ou non. Ensuite seulement décider — go avec réserve, correctif express, ou report. L'agitation est le vrai danger à ce moment-là. »",
+      short: "« D'abord contenir. En quelques minutes, je qualifie : la panne touche-t-elle un parcours critique ? Ensuite je décide : go avec réserve, correctif express, ou report. À ce moment-là, le vrai danger n'est pas le défaut. C'est l'agitation. »",
       points: [
         "<b>Qualifier vite et bien (10–15 min max)</b> : reproductible ? sur quel build ? quel parcours, quel profil de données, quel OS si mobile ? le défaut bloque-t-il le cœur ou un angle ?",
         "<b>Informer immédiatement</b> : un message factuel au canal de la release — ce qu'on observe, depuis quand, ce que je fais — avant même d'avoir tout analysé. Le silence est pire que la mauvaise nouvelle.",
@@ -111,7 +111,7 @@ window.PREP = window.PREP || {};
     {
       id: "q-sit-outil", theme: "situations",
       q: "Chez nous vous allez utiliser Squash et un outil d'automatisation que vous ne connaissez pas. Votre premier mois se passe comment ?",
-      short: "« Je ne découvre pas un outil, je découvre une manière de travailler. J'observe les habitudes de la squad d'abord, je reproduis ce qui existe avant de proposer, et je m'appuie sur les équivalents que je maîtrise — Xray, Zephyr et TestRail couvrent la même logique que Squash. »",
+      short: "« Je ne découvre pas un outil : je découvre une manière de travailler. Trois gestes. J'observe les habitudes de la squad. Je reproduis ce qui existe. Puis je propose. Et je m'appuie sur les équivalents que je connais : Xray, Zephyr, TestRail — même logique que Squash. »",
       points: [
         "<b>Semaine 1 — observer</b> : lire l'existant (référentiel de tests Squash, conventions de nommage, liens vers les US, critères de la DoD), reproduire une campagne déjà déroulée à l'identique.",
         "<b>Semaine 1 aussi — dire la vérité sur l'outil</b> : « Squash, je ne l'ai pas pratiqué ; j'ai administré des référentiels sur Xray, Zephyr et TestRail, la logique cas ↔ exigences ↔ campagnes est la même. » C'est un verrou de deux jours, pas un risque de recrutement.",
@@ -189,7 +189,7 @@ window.PREP = window.PREP || {};
     {
       id: "q-attentes", theme: "profil",
       q: "Qu'attendez-vous de cette mission ? De nous ?",
-      short: "« Trois choses : une vraie squad où le QA compte avant le code — les 3 Amigos l'annoncent ; un produit métier réel où la règle a des conséquences ; et un chantier d'amélioration continue, pas seulement d'exécution. »",
+      short: "« Trois choses. Une vraie squad : le QA y compte avant le code, les 3 Amigos l'annoncent. Un vrai produit métier : des règles qui ont des conséquences. Et un chantier d'amélioration continue, pas seulement de l'exécution. »",
       points: [
         "<b>Sur l'équipe</b> : la fiche parle de 3 Amigos, de challenger le PM, de communauté QA — je cherche un endroit où c'est vécu et pas seulement écrit. C'est précisément ce que mes questions du début leur posent en miroir.",
         "<b>Sur le produit</b> : l'épargne est le métier où une règle de plafond mal testée devient un problème client et réglementaire — le QA y a un vrai rôle, pas décoratif.",
@@ -204,7 +204,7 @@ window.PREP = window.PREP || {};
     {
       id: "q-echec", theme: "profil",
       q: "Racontez-moi un échec. Une anomalie que vous avez laissée passer.",
-      short: "« Le plus gros m'est chez un éditeur : un défaut qui n'existait que chez le client, parce que notre environnement de test était trop propre. Depuis, chaque projet que je monte documente ses données de test comme un contrat. »",
+      short: "« Le plus gros m'est chez un éditeur. Un défaut n'existait que chez le client, parce que notre environnement de test était trop propre. Depuis, sur chaque projet que je monte, les données de test sont documentées comme un contrat. »",
       points: [
         "<b>La structure attendue</b> : le contexte, ce qui a fuié, pourquoi mes tests ne l'ont pas vu, ce que j'ai fait dans l'urgence, ce qui a changé depuis. En six phrases, sans s'apitoyer ni s'excuser trois fois.",
         "<b>Pourquoi l'échec est réel et pas cosmétique</b> : « je suis trop perfectionniste » est une auto-satisfaction. Le recruteur veut voir la mécanique d'apprentissage, pas un défaut inventé.",
@@ -234,7 +234,7 @@ window.PREP = window.PREP || {};
     {
       id: "q-anglais", theme: "profil",
       q: "Votre anglais est-il opérationnel ? L'équipe travaille avec des équipes européennes.",
-      short: "« Oui — niveau B2, TOEIC en préparation, et surtout de l'anglais pratiqué en vrai : support international pendant neuf ans, des collègues non-francophones quotidiens, l'anglais comme langue de travail chez Accor. »",
+      short: "« Oui. Niveau B2, TOEIC en préparation. Et surtout de l'anglais pratiqué : neuf ans de support international, des collègues non-francophones chaque jour, et l'anglais comme langue de travail chez Accor. »",
       points: [
         "<b>Le niveau revendiqué est le niveau réel</b> : B2 au CV — pas C2, pas « courant » : un niveau assumé est crédible, un niveau gonflé s'effondre à la première relance.",
         "<b>La preuve par la pratique</b> : support N3 en anglais pendant des années chez Profil Technology/Bitdefender (clients et équipes internationaux), échanges quotidiens en anglais chez Accor — le contexte l'imposait.",
@@ -251,7 +251,7 @@ window.PREP = window.PREP || {};
     {
       id: "q-journee", theme: "recette",
       q: "Racontez-nous une itération type chez Accor : des 3 Amigos à la mise en production.",
-      short: "« Refinement en début de sprint : je lis les US, je pose les questions de testabilité, on écrit les critères en Gherkin si la US part en automatisation. Ensuite les cas s'écrivent pendant que le code s'écrit — pas après. »",
+      short: "« Tout commence au refinement. Je lis l'US. Je pose les questions de testabilité. J'écris les critères en Gherkin si l'US part en automatisation. Et les cas de test s'écrivent pendant que le code s'écrit. Pas après. »",
       points: [
         "<b>Début de sprint</b> : sprint planning et refinement — je challenge les critères d'acceptation, je signale ce qui n'est pas testable en l'état, j'estime la charge de test par US.",
         "<b>Trois Amigos à la demande</b> : PO, dev, QA sur une US à risque — on fige le comportement attendu AVANT fabrication, sous format Gherkin pour les scénarios automatisables.",

@@ -406,7 +406,8 @@ select:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
   h1, h2, h3, h4, .hero h1 em, strong, td b { color: #0c1d2b !important; }
   .section { padding: 12pt 0; border-color: #ccc; page-break-inside: auto; }
   .card, .rule, .prod, .rt, .minibox, details.qa, .pitch, .flash { background: #fff !important; border-color: #bbb !important; }
-  .pitch { display: block !important; page-break-inside: avoid; margin-bottom: 14pt; }
+  .pitch { display: block !important; page-break-inside: auto; margin-bottom: 14pt; animation: none !important; opacity: 1 !important; transform: none !important; }
+  .pitch .blk, .pitch .speak { page-break-inside: avoid; }
   .tabs { display: none; }
   details.qa { page-break-inside: avoid; }
   details.qa > summary::before { display: none; }
