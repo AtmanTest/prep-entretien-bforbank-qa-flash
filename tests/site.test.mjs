@@ -98,7 +98,8 @@ try {
   await page.click('#trainer-modes [data-mode="audio"]');
   await page.waitForSelector(".audio-row audio", { timeout: 5000 });
   ok(await page.locator(".audio-row audio").count() >= 90, "audio : 90 pistes minimum listées");
-  ok(await page.evaluate(() => { const g = document.querySelectorAll(".audio-group"); return g.length >= 8 && g[0].textContent === "Structure de l'entretien, minute par minute"; }), "audio : huit groupes, film de l'entretien en tête");
+  ok(await page.evaluate(() => { const g = document.querySelectorAll(".audio-group"); return g.length >= 9 && g[0].textContent === "Version complète du site · livre audio"; }), "audio : neuf groupes, livre audio en tête");
+  ok(await page.evaluate(() => [...document.querySelectorAll(".audio-row audio")].filter(a => a.src.includes("/livre/")).length === 11), "audio : 11 pistes livre (intégrale + 10 chapitres)");
   ok(await page.evaluate(() => [...document.querySelectorAll(".audio-group")].some(gr => gr.textContent.includes("Questions à poser")) && [...document.querySelectorAll(".audio-group")].some(gr => gr.textContent.includes("Checklist et pièges")) && [...document.querySelectorAll(".audio-group")].some(gr => gr.textContent.includes("Scripts complets des missions"))), "audio : groupes questions à poser, scripts de mission, checklist");
   await page.click('#trainer-modes [data-mode="cards"]');
   ok(await page.evaluate(() => !document.querySelector("#cards-panel").hidden), "audio : retour flashcards propre");

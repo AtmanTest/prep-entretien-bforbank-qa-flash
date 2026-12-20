@@ -559,7 +559,7 @@
         html += "<h4 class=\"audio-group\">" + esc(g) + "</h4>";
         byGroup[g].forEach(function (it) {
           html += "<div class=\"audio-row\"><span class=\"audio-label\">" + esc(it.label) + "</span>" +
-            "<audio controls preload=\"none\" src=\"assets/audio/" + encodeURIComponent(it.file) + "\"></audio></div>";
+            "<audio controls preload=\"none\" src=\"assets/audio/" + it.file.split("/").map(encodeURIComponent).join("/") + "\"></audio></div>";
         });
       });
       host.innerHTML = html;

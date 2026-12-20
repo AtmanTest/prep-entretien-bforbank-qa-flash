@@ -1,5 +1,71 @@
 [
  {
+  "id": "livre-integrale",
+  "group": "Version complète du site · livre audio",
+  "label": "INTÉGRALE — tout le site d'affilée · 39 minutes",
+  "file": "livre/livre-integrale.mp3"
+ },
+ {
+  "id": "livre-00-frontispice",
+  "group": "Version complète du site · livre audio",
+  "label": "0 · Frontispice — comment utiliser cet audio · 0:24",
+  "file": "livre/livre-00-frontispice.mp3"
+ },
+ {
+  "id": "livre-01-structure",
+  "group": "Version complète du site · livre audio",
+  "label": "1 · Intro 20 secondes + structure de l'entretien · 3:09",
+  "file": "livre/livre-01-structure.mp3"
+ },
+ {
+  "id": "livre-02-pitchs",
+  "group": "Version complète du site · livre audio",
+  "label": "2 · Les six pitchs à réciter · 2:45",
+  "file": "livre/livre-02-pitchs.mp3"
+ },
+ {
+  "id": "livre-03-scripts",
+  "group": "Version complète du site · livre audio",
+  "label": "3 · Scripts complets des missions · 8:43",
+  "file": "livre/livre-03-scripts.mp3"
+ },
+ {
+  "id": "livre-04-regles-or",
+  "group": "Version complète du site · livre audio",
+  "label": "4 · Les six règles d'or · 1:10",
+  "file": "livre/livre-04-regles-or.mp3"
+ },
+ {
+  "id": "livre-05-epargne",
+  "group": "Version complète du site · livre audio",
+  "label": "5 · Épargne : produits, chiffres, douze règles · 4:11",
+  "file": "livre/livre-05-epargne.mp3"
+ },
+ {
+  "id": "livre-06-questions",
+  "group": "Version complète du site · livre audio",
+  "label": "6 · Questions à poser, avec le pourquoi · 3:38",
+  "file": "livre/livre-06-questions.mp3"
+ },
+ {
+  "id": "livre-07-accroches",
+  "group": "Version complète du site · livre audio",
+  "label": "7 · Les 46 accroches — question puis réponse · 12:42",
+  "file": "livre/livre-07-accroches.mp3"
+ },
+ {
+  "id": "livre-08-checklist",
+  "group": "Version complète du site · livre audio",
+  "label": "8 · Checklist, pièges, mémo final · 2:15",
+  "file": "livre/livre-08-checklist.mp3"
+ },
+ {
+  "id": "livre-09-conclusion",
+  "group": "Version complète du site · livre audio",
+  "label": "9 · Conclusion — l'ordre de travail · 0:17",
+  "file": "livre/livre-09-conclusion.mp3"
+ },
+ {
   "id": "i0-intro-20s",
   "group": "Structure de l'entretien, minute par minute",
   "label": "Introduction 20 secondes (format court)",
