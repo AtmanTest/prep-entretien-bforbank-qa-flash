@@ -530,12 +530,42 @@
       t.addEventListener("click", function () {
         $$("#trainer-modes .tab").forEach(function (x) { x.setAttribute("aria-selected", "false"); });
         t.setAttribute("aria-selected", "true");
-        var exam = t.dataset.mode === "exam";
-        sec.classList.toggle("mode-exam", exam);
-        $("#cards-panel").hidden = exam;
-        $("#exam-panel").hidden = !exam;
-        if (!exam && examCtl.active) examCtl.stop();
+        var mode = t.dataset.mode;
+        sec.classList.toggle("mode-exam", mode === "exam");
+        $("#cards-panel").hidden = mode !== "cards";
+        $("#exam-panel").hidden = mode !== "exam";
+        var ap = $("#audio-panel");
+        if (ap) ap.hidden = mode !== "audio";
+        if (mode === "audio") renderAudioPanel();
+        if (mode !== "exam" && examCtl.active) examCtl.stop();
       });
+    });
+  }
+
+  /* =====================================================================
+     ÉCOUTER · PAR CŒUR — pistes MP3 générées hors site (Kyutai TTS)
+     ===================================================================== */
+  function renderAudioPanel() {
+    var host = $("#audio-list");
+    if (!host || host.dataset.done) return;
+    host.dataset.done = "1";
+    fetch("assets/audio/manifest.json").then(function (r) {
+      return r.ok ? r.json() : Promise.reject(new Error("pas de manifeste"));
+    }).then(function (man) {
+      var byGroup = {};
+      man.forEach(function (it) { (byGroup[it.group] = byGroup[it.group] || []).push(it); });
+      var html = "";
+      Object.keys(byGroup).forEach(function (g) {
+        html += "<h4 class=\"audio-group\">" + esc(g) + "</h4>";
+        byGroup[g].forEach(function (it) {
+          html += "<div class=\"audio-row\"><span class=\"audio-label\">" + esc(it.label) + "</span>" +
+            "<audio controls preload=\"none\" src=\"assets/audio/" + encodeURIComponent(it.file) + "\"></audio></div>";
+        });
+      });
+      host.innerHTML = html;
+    }).catch(function () {
+      host.dataset.done = "";
+      host.innerHTML = "<p class=\"note\">Les pistes audio se chargent depuis le site en ligne (ou un serveur local). En ouverture directe du fichier, utilise la version publiée.</p>";
     });
   }
 

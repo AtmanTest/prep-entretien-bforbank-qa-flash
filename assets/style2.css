@@ -189,3 +189,15 @@ html { scroll-behavior: auto; }
 .btn:hover { transform: none; }
 /* redéfinition : le fondu devient une pure opacité, sans saut vertical */
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- pistes audio « par cœur » ---------- */
+.audio-group { font-family: var(--serif); font-weight: 600; font-size: 1.02rem; margin: 1.15rem 0 .4rem; }
+.audio-group:first-child { margin-top: .2rem; }
+.audio-row { display: flex; align-items: baseline; gap: .7rem; padding: .34rem 0; border-bottom: 1px dashed var(--line); }
+.audio-row:last-child { border-bottom: 0; }
+.audio-label { flex: 1; min-width: 0; font-size: .84rem; color: var(--muted); line-height: 1.45; }
+.audio-row audio { width: 240px; max-width: 46%; height: 36px; flex: none; }
+@media (max-width: 620px) {
+  .audio-row { flex-direction: column; align-items: stretch; }
+  .audio-row audio { width: 100%; max-width: none; }
+}

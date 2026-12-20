@@ -221,6 +221,7 @@
         <div class="tabs trainer-modes" id="trainer-modes" role="tablist">
           <button class="tab" data-mode="cards" role="tab" aria-selected="true">Flashcards · répétition espacée</button>
           <button class="tab" data-mode="exam" role="tab" aria-selected="false">Examen blanc chronométré</button>
+          <button class="tab" data-mode="audio" role="tab" aria-selected="false">🎧 Écouter · par cœur</button>
         </div>
 
         <div id="cards-panel">
@@ -308,6 +309,13 @@
             </div>
           </div>
         </div>
+        <div id="audio-panel" hidden>
+          <div style="border:1px solid var(--line);border-radius:16px;background:var(--card);padding:1.15rem 1.3rem">
+            <p class="note" style="margin-top:0">Lecture posée, générée par Kyutai TTS depuis <b>les textes exacts du site</b> — les phrases entre guillemets « », rien d'autre. Écoute, mets sur pause, répète à voix haute. Chaque piste reste à l'écoute : la page les affiche même sans réseau une fois chargées.</p>
+            <div id="audio-list" class="audio-list"></div>
+          </div>
+        </div>
+
       </div>
     </section>
 

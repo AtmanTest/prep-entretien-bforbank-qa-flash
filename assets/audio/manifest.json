@@ -1,0 +1,392 @@
+[
+ {
+  "id": "p1-presentation-1min",
+  "group": "Les six pitchs à réciter",
+  "label": "1 · Présentation 1 min — les trois époques",
+  "file": "p1-presentation-1min.mp3"
+ },
+ {
+  "id": "p2-accor-30s",
+  "group": "Les six pitchs à réciter",
+  "label": "2 · Accor — accroche 30 s (socle)",
+  "file": "p2-accor-30s.mp3"
+ },
+ {
+  "id": "p2-accor-corps",
+  "group": "Les six pitchs à réciter",
+  "label": "2 · Accor — réussite à raconter",
+  "file": "p2-accor-corps.mp3"
+ },
+ {
+  "id": "p3-bred-30s",
+  "group": "Les six pitchs à réciter",
+  "label": "3 · BRED — accroche 30 s (socle)",
+  "file": "p3-bred-30s.mp3"
+ },
+ {
+  "id": "p3-bred-corps",
+  "group": "Les six pitchs à réciter",
+  "label": "3 · BRED — réussite à raconter",
+  "file": "p3-bred-corps.mp3"
+ },
+ {
+  "id": "p4-oodrive-20s",
+  "group": "Les six pitchs à réciter",
+  "label": "4 · Oodrive — 20 s",
+  "file": "p4-oodrive-20s.mp3"
+ },
+ {
+  "id": "p6-conclusion-45s",
+  "group": "Les six pitchs à réciter",
+  "label": "6 · Conclusion — trois raisons + question",
+  "file": "p6-conclusion-45s.mp3"
+ },
+ {
+  "id": "m1-regle-or-1",
+  "group": "Règles d'or",
+  "label": "Une idée, un exemple.",
+  "file": "m1-regle-or-1.mp3"
+ },
+ {
+  "id": "m1-regle-or-2",
+  "group": "Règles d'or",
+  "label": "Tu ne bluffes pas.",
+  "file": "m1-regle-or-2.mp3"
+ },
+ {
+  "id": "m1-regle-or-3",
+  "group": "Règles d'or",
+  "label": "Va au-delà du front.",
+  "file": "m1-regle-or-3.mp3"
+ },
+ {
+  "id": "m1-regle-or-4",
+  "group": "Règles d'or",
+  "label": "Le métier d'abord.",
+  "file": "m1-regle-or-4.mp3"
+ },
+ {
+  "id": "m1-regle-or-5",
+  "group": "Règles d'or",
+  "label": "Le QA est un membre de la squad.",
+  "file": "m1-regle-or-5.mp3"
+ },
+ {
+  "id": "m1-regle-or-6",
+  "group": "Règles d'or",
+  "label": "L'IA accélère, elle ne décide pas.",
+  "file": "m1-regle-or-6.mp3"
+ },
+ {
+  "id": "m2-regle-epargne-1",
+  "group": "Épargne · règles à citer",
+  "label": "Plafond de versements, hors intérêts",
+  "file": "m2-regle-epargne-1.mp3"
+ },
+ {
+  "id": "m2-regle-epargne-2",
+  "group": "Épargne · règles à citer",
+  "label": "Minimum d'opération et solde plancher",
+  "file": "m2-regle-epargne-2.mp3"
+ },
+ {
+  "id": "m2-regle-epargne-3",
+  "group": "Épargne · règles à citer",
+  "label": "Unicité du livret",
+  "file": "m2-regle-epargne-3.mp3"
+ },
+ {
+  "id": "m2-regle-epargne-4",
+  "group": "Épargne · règles à citer",
+  "label": "Compte joint",
+  "file": "m2-regle-epargne-4.mp3"
+ },
+ {
+  "id": "m2-regle-epargne-5",
+  "group": "Épargne · règles à citer",
+  "label": "Quinzaine d'intérêts",
+  "file": "m2-regle-epargne-5.mp3"
+ },
+ {
+  "id": "m2-regle-epargne-6",
+  "group": "Épargne · règles à citer",
+  "label": "Dates, arrondis, devises",
+  "file": "m2-regle-epargne-6.mp3"
+ },
+ {
+  "id": "q-q-mobile-devices",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Comment testes-tu une app native : émulateurs, appareils physiques ou BrowserStack ? Quelles différences entre iOS et Android ?",
+  "file": "q-q-mobile-devices.mp3"
+ },
+ {
+  "id": "q-q-mobile-push",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Comment testes-tu l'installation, les mises à jour, les notifications push et les connexions dégradées ?",
+  "file": "q-q-mobile-push.mp3"
+ },
+ {
+  "id": "q-q-mobile-network",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Comment vérifies-tu les échanges réseau d'une app mobile ? Utilises-tu Charles Proxy ?",
+  "file": "q-q-mobile-network.mp3"
+ },
+ {
+  "id": "q-q-mobile-e2e",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Comment déroules-tu un scénario end to end mobile ?",
+  "file": "q-q-mobile-e2e.mp3"
+ },
+ {
+  "id": "q-q-3amigos",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Quel est ton rôle dans les 3 Amigos ? Rédiges-tu toi-même des tests d'acceptation en Gherkin ? Peux-tu donner un exemple ?",
+  "file": "q-q-3amigos.mp3"
+ },
+ {
+  "id": "q-q-challenge",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Raconte un cas où tu as challengé le PO ou le PM sur une user story.",
+  "file": "q-q-challenge.mp3"
+ },
+ {
+  "id": "q-q-strategie",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Comment construis-tu une stratégie de test et valides-tu une évolution ? Comment relies-tu les cas de test aux user stories ? Connais-tu Squash ?",
+  "file": "q-q-strategie.mp3"
+ },
+ {
+  "id": "q-q-squash",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Connais-tu Squash ?",
+  "file": "q-q-squash.mp3"
+ },
+ {
+  "id": "q-q-campagne",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Comment organises-tu une campagne de tests, choisis-tu quoi automatiser et maintiens-tu ton référentiel de non-régression ? Certaines équipes font surtout du manuel : montre que tu es à l'aise sur cette partie.",
+  "file": "q-q-campagne.mp3"
+ },
+ {
+  "id": "q-q-donnees",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Comment prépares-tu tes jeux de données ?",
+  "file": "q-q-donnees.mp3"
+ },
+ {
+  "id": "q-q-pv",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Que mets-tu dans un procès-verbal de recette ?",
+  "file": "q-q-pv.mp3"
+ },
+ {
+  "id": "q-q-mep",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Comment se passait une mise en production, de la préparation au go/no-go ?",
+  "file": "q-q-mep.mp3"
+ },
+ {
+  "id": "q-q-istqb",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Es-tu certifié ISTQB ? Quelles techniques de test utilises-tu au quotidien ?",
+  "file": "q-q-istqb.mp3"
+ },
+ {
+  "id": "q-q-anomalie",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Avant d'ouvrir une anomalie, comment écartes-tu un problème de données, d'environnement ou de spécification ?",
+  "file": "q-q-anomalie.mp3"
+ },
+ {
+  "id": "q-q-anomalie-redac",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Comment rédiges-tu une anomalie ? Que mets-tu dedans et comment choisis-tu sa criticité ?",
+  "file": "q-q-anomalie-redac.mp3"
+ },
+ {
+  "id": "q-q-api",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Comment testes-tu une API avec Postman ou Swagger ? Comment prépares-tu tes jeux de données ?",
+  "file": "q-q-api.mp3"
+ },
+ {
+  "id": "q-q-mocks",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "As-tu déjà utilisé des mocks pour tester un écran ?",
+  "file": "q-q-mocks.mp3"
+ },
+ {
+  "id": "q-q-sql",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Comment utilises-tu SQL dans tes tests ?",
+  "file": "q-q-sql.mp3"
+ },
+ {
+  "id": "q-q-back",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Jusqu'où vont tes vérifications : front, API, base de données, Kafka ?",
+  "file": "q-q-back.mp3"
+ },
+ {
+  "id": "q-q-ia",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Comment utilises-tu l'IA dans tes tests et comment vérifies-tu ce qu'elle produit ? As-tu déjà fait évoluer les pratiques ou partagé tes méthodes avec l'équipe ?",
+  "file": "q-q-ia.mp3"
+ },
+ {
+  "id": "q-q-ia-test",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "As-tu déjà testé une fonctionnalité qui utilise l'IA ? Comment testerais-tu une fonctionnalité d'IA chez nous ?",
+  "file": "q-q-ia-test.mp3"
+ },
+ {
+  "id": "q-q-equipe",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Comment était composée ton équipe ? Testais-tu le web, le mobile et le back ? Sur quelle fonctionnalité majeure as-tu travaillé ?",
+  "file": "q-q-equipe.mp3"
+ },
+ {
+  "id": "q-q-industrie",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Comment contribues-tu à l'amélioration des pratiques de test et à la communauté QA ?",
+  "file": "q-q-industrie.mp3"
+ },
+ {
+  "id": "q-q-initiatives",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Donne-moi un exemple où tu as pris une initiative ou où tu as dû t'organiser sous contrainte.",
+  "file": "q-q-initiatives.mp3"
+ },
+ {
+  "id": "q-q-desaccord",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Comment réagis-tu quand un développeur refuse de corriger une anomalie ou quand le PO veut livrer malgré un défaut ouvert ?",
+  "file": "q-q-desaccord.mp3"
+ },
+ {
+  "id": "q-q-epargne",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Que connais-tu des produits d'épargne : Livret A, LDDS, plafonds, versements ? Comment abordes-tu le métier bancaire ? Utilises-tu une banque en ligne ou BforBank ?",
+  "file": "q-q-epargne.mp3"
+ },
+ {
+  "id": "q-q-epargne-parcours",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Comment testerais-tu un parcours d'épargne chez BforBank — par exemple la souscription ou le versement sur un Livret A ?",
+  "file": "q-q-epargne-parcours.mp3"
+ },
+ {
+  "id": "q-q-motivation",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Pourquoi BforBank ? Pourquoi ce poste de QA Agile Front Épargne ?",
+  "file": "q-q-motivation.mp3"
+ },
+ {
+  "id": "q-q-30jours",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Qu'est-ce que tu ferais dans tes 30 premiers jours ?",
+  "file": "q-q-30jours.mp3"
+ },
+ {
+  "id": "q-q-apprentissage",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Comment t'y prends-tu pour apprendre un outil ou un domaine que tu ne connais pas ? Comment as-tu appris le mobile natif ?",
+  "file": "q-q-apprentissage.mp3"
+ },
+ {
+  "id": "q-q-sit-souscription",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Comment testeriez-vous chez nous un parcours de souscription Livret A, de la page d'ouverture jusqu'au compte visible sur le tableau de bord ?",
+  "file": "q-q-sit-souscription.mp3"
+ },
+ {
+  "id": "q-q-sit-versement",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "On vous demande de tester un versement sur Livret A. Quels jeux de données et quels cas limites préparez-vous ?",
+  "file": "q-q-sit-versement.mp3"
+ },
+ {
+  "id": "q-q-sit-nogo",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "C'est le go/no-go. Vous avez une anomalie ouverte de criticité moyenne que le dev veut livrer. Vous dites quoi ?",
+  "file": "q-q-sit-nogo.mp3"
+ },
+ {
+  "id": "q-q-sit-urgence",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "À deux heures d'une mise en production, une régression est détectée. Que faites-vous ?",
+  "file": "q-q-sit-urgence.mp3"
+ },
+ {
+  "id": "q-q-sit-backretard",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "L'API de la squad back n'est pas prête pour votre sprint. Comment avancez-vous sans rester bloqué ?",
+  "file": "q-q-sit-backretard.mp3"
+ },
+ {
+  "id": "q-q-sit-postprod",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Trois jours après la mise en production, un client signale une anomalie d'affichage. C'est votre problème ? Que faites-vous ?",
+  "file": "q-q-sit-postprod.mp3"
+ },
+ {
+  "id": "q-q-sit-outil",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Chez nous vous allez utiliser Squash et un outil d'automatisation que vous ne connaissez pas. Votre premier mois se passe comment ?",
+  "file": "q-q-sit-outil.mp3"
+ },
+ {
+  "id": "q-q-sit-piste",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Un client n'arrive pas à souscrire à un produit d'épargne. Vos tests de bout en bout, eux, passent. Où regardez-vous ?",
+  "file": "q-q-sit-piste.mp3"
+ },
+ {
+  "id": "q-q-tjm",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Quelles sont vos prétentions — votre TJM ?",
+  "file": "q-q-tjm.mp3"
+ },
+ {
+  "id": "q-q-dispo",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Quelles sont vos disponibilités et vos conditions de travail ? Le poste exige la présence à La Défense, deux jours de télétravail maximum.",
+  "file": "q-q-dispo.mp3"
+ },
+ {
+  "id": "q-q-freelance-why",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Pourquoi le statut freelance ? Pourquoi des missions longues ? On ne risque pas de vous perdre au bout de trois mois ?",
+  "file": "q-q-freelance-why.mp3"
+ },
+ {
+  "id": "q-q-attentes",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Qu'attendez-vous de cette mission ? De nous ?",
+  "file": "q-q-attentes.mp3"
+ },
+ {
+  "id": "q-q-echec",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Racontez-moi un échec. Une anomalie que vous avez laissée passer.",
+  "file": "q-q-echec.mp3"
+ },
+ {
+  "id": "q-q-banque-line",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Utilisez-vous une banque en ligne ? BforBank, peut-être ?",
+  "file": "q-q-banque-line.mp3"
+ },
+ {
+  "id": "q-q-anglais",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Votre anglais est-il opérationnel ? L'équipe travaille avec des équipes européennes.",
+  "file": "q-q-anglais.mp3"
+ },
+ {
+  "id": "q-q-journee",
+  "group": "Les 46 accroches · question puis réponse",
+  "label": "Racontez-nous une itération type chez Accor : des 3 Amigos à la mise en production.",
+  "file": "q-q-journee.mp3"
+ }
+]

@@ -3,7 +3,7 @@
    version, l'ancien cache est purgé à l'activation. Aucune requête tierce
    n'est mise en cache (les Google Fonts passent par le réseau, avec repli
    système). */
-var VERSION = "bforprep-v2.2";
+var VERSION = "bforprep-v2.3";
 var CORE = [
   "./",
   "index.html",
