@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Postman — fiche approfondie · BforBank QA</title>
+<meta name="description" content="Démo end-to-end Postman sur les API des applis BforBank et Accor : collection enchaînée, tests JS, environnements, mock server, Newman, bugs concrets.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style2.css">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("bforprep.v2.uiTheme")||"dark");}catch(e){}</script>
+<style>
+body { padding: 0; }
+.tool-top { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: .8rem; padding: .65rem 1.2rem; background: var(--navy-950); border-bottom: 1px solid var(--line); }
+:root[data-theme="light"] .tool-top { background: #e4edf2; }
+.tool-top .brand-mark { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-family: var(--mono); font-weight: 700; font-size: .85rem; color: #fff; background: #f0772c; }
+.tool-top b { font-family: var(--serif); font-weight: 600; font-size: 1.02rem; }
+.tool-top .spacer { flex: 1; }
+.tool-top a { color: var(--muted); text-decoration: none; font-size: .85rem; padding: .35rem .7rem; border: 1px solid var(--line); border-radius: 9px; }
+.tool-top a:hover { color: var(--text); border-color: var(--line-strong); }
+.tool-wrap { max-width: 980px; margin: 0 auto; padding: 2.2rem 1.4rem 4rem; position: relative; z-index: 1; }
+.tool-wrap section { margin: 2.6rem 0; }
+.tool-hero { padding: 2.6rem 0 .6rem; }
+.tool-hero h1 { font-size: clamp(2rem, 4.6vw, 3.1rem); margin: .5rem 0 .9rem; }
+.tool-hero .hook { font-size: 1.06rem; line-height: 1.65; color: var(--text); max-width: 62ch; border-left: 3px solid var(--teal); padding-left: 1rem; margin: 1.1rem 0; }
+.toc { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1.1rem 0 0; }
+.toc a { font-family: var(--mono); font-size: .72rem; letter-spacing: .04em; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: .34rem .75rem; text-decoration: none; }
+.toc a:hover { color: var(--teal-bright); border-color: var(--teal); }
+h2.sec { display: flex; align-items: baseline; gap: .7rem; font-size: 1.55rem; margin: 0 0 1rem; }
+h2.sec .n { font-family: var(--mono); font-size: .78rem; color: var(--teal-bright); }
+.card-pad { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.25rem 1.35rem; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+.grid2 > * { min-width: 0; }
+.card-pad { min-width: 0; }
+.tscroll { overflow-x: auto; }
+@media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+.concept { border: 1px solid var(--line); border-radius: 13px; padding: .85rem 1rem; background: var(--card); }
+.concept b { display: block; font-size: .93rem; margin-bottom: .25rem; }
+.concept span { font-size: .84rem; color: var(--muted); line-height: 1.5; display: block; }
+ol.steps { list-style: none; counter-reset: s; margin: .6rem 0 0; padding: 0; }
+ol.steps > li { counter-increment: s; position: relative; padding: 0 0 1.05rem 2.6rem; }
+ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: .05rem; width: 1.75rem; height: 1.75rem; border-radius: 50%; display: grid; place-items: center; font-family: var(--mono); font-size: .78rem; font-weight: 700; color: var(--teal-bright); border: 1px solid var(--teal); background: var(--teal-tint); }
+ol.steps > li b { font-size: .98rem; }
+ol.steps p, ol.steps ul { font-size: .88rem; color: var(--muted); line-height: 1.6; margin: .3rem 0 0; }
+code, .code { font-family: var(--mono); font-size: .82em; background: var(--card-2); border: 1px solid var(--line); border-radius: 6px; padding: .08em .4em; }
+pre.code { display: block; padding: .85rem 1rem; border-radius: 12px; overflow-x: auto; line-height: 1.55; font-size: .78rem; border: 1px solid var(--line); background: rgba(0,0,0,.28); margin: .6rem 0; }
+:root[data-theme="light"] pre.code { background: #eef4f7; }
+pre.code .k { color: var(--teal-bright); } pre.code .s { color: #f0b25a; } pre.code .c { color: var(--dim); } pre.code .f { color: #9fd36b; }
+:root[data-theme="light"] pre.code .s { color: #8a5a00; } :root[data-theme="light"] pre.code .k { color: #075e54; } :root[data-theme="light"] pre.code .f { color: #2c7a1f; }
+.bug { border: 1px solid var(--line); border-left: 4px solid var(--amber); border-radius: 13px; padding: 1rem 1.15rem; background: var(--card); margin: .85rem 0; }
+.bug.sev-high { border-left-color: var(--red); }
+.bug.sev-ux { border-left-color: var(--teal); }
+.bug h3 { font-size: 1.03rem; margin: 0 0 .35rem; }
+.badges { display: flex; flex-wrap: wrap; gap: .35rem; margin: .1rem 0 .55rem; }
+.badge { font-family: var(--mono); font-size: .64rem; letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; padding: .18rem .55rem; border: 1px solid var(--line-strong); color: var(--muted); }
+.badge.p1 { color: var(--red); border-color: rgba(224,101,90,.45); }
+.badge.p2 { color: var(--amber); border-color: rgba(240,178,90,.4); }
+.badge.demo { color: var(--dim); }
+.badge.ci { color: var(--teal-bright); border-color: rgba(28,201,180,.4); }
+.badge.mock { color: #b48ce8; border-color: rgba(180,140,232,.45); }
+.bug .row { display: grid; grid-template-columns: 7.4rem 1fr; gap: .3rem .8rem; font-size: .86rem; line-height: 1.55; margin-top: .35rem; }
+.bug .row b { color: var(--dim); font-weight: 600; font-size: .72rem; font-family: var(--mono); letter-spacing: .05em; text-transform: uppercase; padding-top: .18rem; }
+.bug .row span { color: var(--muted); }
+.bug .row span strong { color: var(--text); font-weight: 600; }
+.note-demo { font-size: .78rem; color: var(--dim); border: 1px dashed var(--line-strong); border-radius: 10px; padding: .55rem .8rem; margin: .9rem 0; }
+.note-demo b { color: var(--amber); }
+/* ---------- maquette Postman ---------- */
+.mock { border: 1px solid var(--line-strong); border-radius: 14px; overflow: hidden; background: #f5f7f8; color: #1c2b33; font-size: 12px; margin: 1rem 0; box-shadow: 0 14px 34px rgba(0,0,0,.35); }
+.mock .win-bar { display: flex; align-items: center; gap: .4rem; padding: .5rem .7rem; background: #e3e8ea; border-bottom: 1px solid #c9d2d6; }
+.mock .dot { width: 10px; height: 10px; border-radius: 50%; }
+.mock .win-bar .t { margin-left: .5rem; font-weight: 600; color: #43555e; font-size: 11px; }
+.mock .envbar { display: flex; gap: .5rem; align-items: center; padding: .4rem .7rem; background: #eef1f2; border-bottom: 1px solid #d4dbde; font-size: 10.5px; color: #35474f; }
+.mock .envbar .eye { color: #7a8b93; }
+.mock .envbar .env { border: 1px solid #c2ccd0; background: #fff; border-radius: 6px; padding: .14rem .55rem; font-weight: 600; }
+.mock .envbar .secret { color: #9c2c22; font-weight: 600; }
+.mock .pm-cols { display: grid; grid-template-columns: 1.05fr 1.4fr; min-height: 320px; }
+@media (max-width: 720px) { .mock .pm-cols { grid-template-columns: 1fr; } }
+.mock .side { border-right: 1px solid #d4dbde; background: #fbfcfc; padding: .55rem .6rem; font-size: 10.5px; line-height: 1.95; color: #35474f; overflow-x: auto; }
+.mock .side .coll { font-weight: 700; color: #102333; }
+.mock .side .fld { padding-left: .8rem; color: #5a6b73; }
+.mock .side .req { padding-left: 1.7rem; font-family: var(--mono); }
+.mock .side .m { font-weight: 700; width: 3rem; display: inline-block; color: #0a7d6f; }
+.mock .side .m.post { color: #b56f0e; }
+.mock .side .m.del { color: #9c2c22; }
+.mock .side .sel { background: #ffe9d9; border-radius: 4px; padding: 0 .3rem; font-weight: 600; }
+.mock .main { background: #fff; padding: .6rem .8rem; overflow-x: auto; }
+.mock .reqline { display: flex; gap: .4rem; align-items: center; font-family: var(--mono); font-size: 10.5px; margin-bottom: .5rem; flex-wrap: wrap; }
+.mock .reqline .verb { background: #b56f0e; color: #fff; border-radius: 4px; padding: .12rem .5rem; font-weight: 700; }
+.mock .reqline .url { border: 1px solid #c9d2d6; border-radius: 5px; padding: .14rem .5rem; background: #fff; color: #35474f; }
+.mock .reqline .url i { font-style: normal; color: #0a7d6f; font-weight: 700; }
+.mock .reqline .send { background: #f0772c; color: #fff; border-radius: 5px; padding: .16rem .8rem; font-weight: 700; }
+.mock .tabs { display: flex; gap: .8rem; border-bottom: 1px solid #d4dbde; font-size: 10.5px; color: #7a8b93; margin-bottom: .5rem; }
+.mock .tabs b { color: #102333; border-bottom: 2px solid #f0772c; padding-bottom: .28rem; }
+.mock .body { font-family: var(--mono); font-size: 10.5px; line-height: 1.7; background: #102333; color: #dff3ef; border-radius: 8px; padding: .6rem .75rem; overflow-x: auto; }
+.mock .body .bad { background: #7c2d26; color: #ffd9d4; border-radius: 3px; padding: 0 .2rem; font-weight: 700; }
+.mock .body .k { color: #6fd3c3; } .mock .body .s { color: #f0b25a; }
+.mock .tests { font-family: var(--mono); font-size: 10px; line-height: 1.65; color: #35474f; background: #fbfcfc; border: 1px solid #d4dbde; border-radius: 8px; padding: .5rem .6rem; margin-top: .55rem; }
+.mock .tests .cm { color: #7a8b93; }
+.mock .results { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; border-top: 1px solid #d4dbde; padding: .55rem .8rem; font-size: 10.5px; color: #35474f; }
+.mock .results .ring { width: 26px; height: 26px; border-radius: 50%; border: 3px solid #b56f0e; border-top-color: #c9d2d6; display: inline-block; }
+.mock .results .pass { color: #2c7a1f; font-weight: 700; }
+.mock .results .fail { color: #9c2c22; font-weight: 700; }
+.mock .results .meta { color: #7a8b93; margin-left: auto; }
+.us-table { width: 100%; border-collapse: collapse; font-size: .84rem; margin: .7rem 0; }
+.us-table th { font-family: var(--mono); font-size: .66rem; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); text-align: left; padding: .4rem .6rem; border-bottom: 1px solid var(--line-strong); }
+.us-table td { padding: .55rem .6rem; border-bottom: 1px solid var(--line); color: var(--muted); vertical-align: top; line-height: 1.5; }
+.us-table td b { color: var(--text); }
+.us-table code { font-size: .74rem; }
+.qa-mini { border: 1px solid var(--line); border-radius: 13px; margin: .7rem 0; background: var(--card); }
+.qa-mini summary { cursor: pointer; padding: .85rem 1.05rem; font-weight: 600; font-size: .95rem; list-style: none; display: flex; gap: .6rem; align-items: baseline; }
+.qa-mini summary::before { content: "Q"; font-family: var(--mono); font-size: .7rem; color: var(--teal-bright); border: 1px solid var(--teal); border-radius: 6px; padding: .06rem .35rem; }
+.qa-mini .a { padding: 0 1.05rem 1rem 2.5rem; font-size: .89rem; color: var(--muted); line-height: 1.65; }
+.qa-mini .a .accro { color: var(--text); font-weight: 600; display: block; margin-bottom: .4rem; }
+.memo6 { border: 1px solid var(--amber); background: var(--amber-tint); border-radius: 14px; padding: 1.1rem 1.25rem; }
+.memo6 li { font-size: .92rem; line-height: 1.7; color: var(--text); margin: .15rem 0; }
+.tool-foot { display: flex; gap: .7rem; flex-wrap: wrap; align-items: center; margin-top: 3rem; padding-top: 1.3rem; border-top: 1px solid var(--line); font-size: .84rem; color: var(--dim); }
+.tool-foot a { color: var(--teal-bright); text-decoration: none; border: 1px solid var(--teal); border-radius: 9px; padding: .4rem .8rem; }
+@media print { .tool-top, .toc { display: none; } .tool-wrap { max-width: none; } }
+</style>
+</head>
+<body>
+<header class="tool-top">
+  <div class="brand-mark">P</div>
+  <b>Postman — fiche approfondie</b>
+  <span class="spacer"></span>
+  <a href="charles.html">← Fiche Charles</a>
+  <a href="index.html">← Dossier</a>
+</header>
+
+<div class="tool-wrap">
+  <div class="tool-hero">
+    <div class="eyebrow" style="font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-bright)">Outil · CV : « Postman — tests API, collections, environnements »</div>
+    <h1>Postman, de la requête unique à la régression qui tourne toute seule</h1>
+    <p class="hook">« Postman, pour moi, ce n'est pas un lanceur de requêtes : c'est une régression API vivante. Une collection qui s'enchaîne toute seule — le jeton extrait du login circule dans les variables —, des tests JavaScript qui vérifient le contrat et non seulement le code HTTP, et Newman qui fait tourner le tout en intégration continue. Quand un écran est rouge, ça me dit en dix secondes si l'API a cassé ou si c'est l'application. »</p>
+    <div class="toc">
+      <a href="#rappel">1 · Rappel de tout</a>
+      <a href="#demo">2 · Démo end-to-end</a>
+      <a href="#tests">3 · Les tests qui valent</a>
+      <a href="#bugs">4 · Bugs travaillés</a>
+      <a href="#maquette">5 · Maquette d'interface</a>
+      <a href="#data">6 · Données &amp; Runner</a>
+      <a href="#mock">7 · Mock server</a>
+      <a href="#newman">8 · Newman &amp; CI</a>
+      <a href="#entretien">9 · Les questions en entretien</a>
+      <a href="#memo">10 · Mémo</a>
+    </div>
+  </div>
+
+  <!-- ================================================================ -->
+  <section id="rappel">
+    <h2 class="sec"><span class="n">01</span> Rappel de tout — le vocabulaire qui fait pro</h2>
+    <div class="grid2">
+      <div class="concept"><b>Collection</b><span>Arborescence de requêtes versionnée avec le code. Une collection par domaine métier (Auth, Comptes, Virements…), des dossiers par parcours. Elle se relit comme du code : c'est un livrable d'équipe, pas un fourre-tout personnel.</span></div>
+      <div class="concept"><b>Environnement</b><span>Jeu de variables pour un contexte : <code>base_url</code>, <code>user_id</code>, marché, devise. staging / prod / mock passent par un sélecteur, jamais par un copier-coller d'URL. Les secrets vivent en <i>masked/secret</i> et ne sortent pas de l'export.</span></div>
+      <div class="concept"><b>Variables <code>{{}}</code></b><span>Trois portées : locale, environnement, globale (+ de collection). La règle d'hygiène : rien de contextuel en global — une variable globale qui traîne d'un run à l'autre est un futur faux négatif.</span></div>
+      <div class="concept"><b>Enchaînement de requêtes</b><span>Un script de test extrait <code>pm.response.json().token</code> et le pousse dans une variable ; la requête suivante l'envoie en Bearer hérité du dossier parent. Toute la chaîne métier se rejoue d'un coup de Runner.</span></div>
+      <div class="concept"><b>Pre-request script</b><span>JavaScript exécuté avant l'envoi : horodatage, nonce, signature HMAC, génération de données de test, date du jour + 1. C'est ce qui rend une requête reproductible sans intervention.</span></div>
+      <div class="concept"><b>Tests (Scripts)</b><span>JavaScript après réponse : <code>pm.test("…", …)</code>, assertions <code>pm.response</code> / <code>pm.expect</code>. C'est là que le test devient exécutable et non plus une checklist mental.</span></div>
+      <div class="concept"><b>Runner</b><span>Exécute la collection en boucle sur un fichier de données (CSV/JSON) : les mêmes requêtes, N jeux de valeurs, rapport par itération. Le couple Runner + données, c'est la donnée de test qui pilote au lieu d'être recopiée à la main.</span></div>
+      <div class="concept"><b>Mock server</b><span>Des exemples de réponse publiés sur une URL Postman. L'application pointe dessus avec la variable <code>base_url</code> : les états que le vrai back ne sait pas encore produire (ou jamais) deviennent testables aujourd'hui.</span></div>
+      <div class="concept"><b>Newman</b><span>Le même contenu en ligne de commande : sortie lisible, rapport JUnit pour GitLab/Jenkins, code de sortie pour bloquer le pipeline. Une régression qui ne tourne qu'à la main est une régression qui ne tourne pas.</span></div>
+      <div class="concept"><b>Schemas &amp; contrats</b><span>Valider la forme de la réponse (types, champs requis, enums) plutôt que seulement le statut. Un 200 dont le champ montant a changé de nom est un échec — c'est exactement ce qu'un test « code 200 » laisse passer.</span></div>
+      <div class="concept"><b>Ce que Postman n'est pas</b><span>Pas un outil d'IHM (les applis mobiles se testent sur appareil, avec Charles à côté), pas une base de contrats (OpenAPI reste la source de vérité — Postman la consomme), pas un coffre à secrets. Le dire net est une force en entretien.</span></div>
+      <div class="concept"><b>Import OpenAPI</b><span>Le contrat OpenAPI s'importe comme collection : les requêtes et exemples viennent du contrat, la régression suit son évolution. Si la spec bouge et pas la collection, le décalage est une dette.</span></div>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <section id="demo">
+    <h2 class="sec"><span class="n">02</span> Démo end-to-end — la collection « virement programmé » qui s'auto-alimente</h2>
+    <div class="card-pad">
+      <div class="us" style="border-left:3px solid var(--teal);padding-left:.9rem;margin-bottom:1rem">
+        <b style="font-size:.9rem">Même US que la fiche Charles</b>
+        <p style="font-size:.9rem;color:var(--muted);margin:.3rem 0 0;line-height:1.6">Virement avec date différée chez BforBank — cette fois côté contrat : ce que l'API promet, vérifié à chaque build, sur staging et sur mock.</p>
+      </div>
+      <div class="badges">
+        <span class="badge demo">exemple travaillé — scénario de démonstration</span>
+        <span class="badge">staging</span><span class="badge">mock</span><span class="badge ci">newman</span>
+      </div>
+      <ol class="steps">
+        <li><b>Partir du contrat, pas du vide</b>
+          <p>Import de la spec OpenAPI du domaine virements → la collection naît avec les requêtes, schémas et exemples du contrat. Ce que le contrat ne dit pas (le code d'erreur de solde insuffisant, l'erreur de gel de compte) est un trou de spec, pas mon problème — je l'ouvre en ticket de doc, pas en supposition.</p></li>
+        <li><b>Auth propre, une fois pour toutes</b>
+          <p>Dossier <i>Auth</i> ▸ <code>POST /auth/login</code>. Environnement <code>BforBank · staging</code> avec identifiants de test en masked. Dans le test, le jeton part dans une variable de collection et la requête suivante l'hérite en Bearer : aucune clé ne se recopie, aucune ne sort de l'environnement.</p>
+<pre class="code"><span class="c">// Tests — POST /auth/login</span>
+<span class="k">const</span> body = pm.response.json();
+<span class="f">pm.test</span>(<span class="s">"Jeton et expiration présents"</span>, () =&gt; {
+  pm.expect(body).to.include.keys(<span class="s">"accessToken"</span>, <span class="s">"expiresInSeconds"</span>);
+  pm.expect(body.expiresInSeconds).to.be.above(<span class="f">0</span>);
+});
+pm.variables.set(<span class="s">"accessToken"</span>, body.accessToken); <span class="c">// portée collection</span></pre></li>
+        <li><b>Poser le décor : solde de départ</b>
+          <p><code>GET /v1/accounts</code> — la variable de compte vient d'un jeu de compte de test dédié aux automates, jamais d'un compte de démonstration partagé dont quelqu'un vide le solde un vendredi soir. Le test garde le solde et vérifie que le compte est bien dans un état exploitable (actif, EUR, non gelé).</p></li>
+        <li><b>Le geste métier + la capture d'identité</b>
+          <p><code>POST /v1/accounts/{{accountId}}/transfers</code> avec montant <code>{{montant}}</code> et <code>executionDate = demain</code> (calculée en pre-request : rejouable dans six mois, la date est toujours demain). La réponse 201 porte l'identifiant <code>transferId</code> → variable de collection : la suite vérifiera <b>ce</b> virement, pas « un » virement.</p></li>
+        <li><b>Vérifier ce que le contrat promet</b>
+          <p><code>GET /v1/transfers/{{transferId}}</code> : le montant relu est <b>identique au montant envoyé</b> (pas reformatté, pas arrondi — la leçon de la fiche Charles côté serveur), la date d'exécution est celle demandée, le statut est <code>scheduled</code>. Et la liste <code>?status=scheduled</code> contient bien cet identifiant.</p></li>
+        <li><b>Le contrat est testé, pas le code HTTP</b>
+          <p>Le test ne dit pas « 200 ok » : il dit « le contrat est respecté » — forme JSON (types et champs requis), valeur exacte du montant, date inchangée, page de liste contenant l'identifiant, et budget de temps (&lt; 800 ms p95). C'est la différence entre une régression qui protège et une régression qui rassure.</p></li>
+        <li><b>Les cas négatifs, aussi citoyens</b>
+          <p>Même squelette, autres données : montant négatif → <b>400 attendu</b>, pas 201 (cf. fiche Charles §2 : ce que refuse le clavier doit mourir côté serveur) ; montant &gt; solde → 403 avec code métier documenté ; date dans le passé → 422 ; montant nul → 400. Chaque négatif a un test qui nomme l'erreur — un code d'erreur non documenté est une anomalie de contrat.</p></li>
+        <li><b>Tout rejouer d'un geste, et en CI</b>
+          <p>Collection Runner sur le fichier de données (jeu nominal, bornes, négatifs) : une quinzaine d'itérations en moins d'une minute. Le même contenu en Newman dans le pipeline staging, rapport JUnit dans la MR. Le soir où le back change <code>amount</code> en chaîne mal formatée, c'est le pipeline qui hurle, pas le client.</p></li>
+      </ol>
+      <div class="qa-mini"><details open><summary>Ce que je retiens pour l'entretien (30 secondes)</summary><div class="a">
+        <span class="accro">« Ma collection ne teste pas des requêtes, elle teste un contrat : le jeton circule tout seul, le montant se compare à lui-même, et Newman rejoue tout sur chaque merge request. »</span>
+        Trois marques de professionnalisme à nommer : import du contrat OpenAPI, comparaison de la valeur exacte (pas juste 2xx), négatifs traités comme des cas citoyens avec code d'erreur vérifié.
+      </div></details></div>
+    </div>
+    <div class="note-demo"><b>✎ à personnaliser</b> — même règle que pour Charles : choisis MAINTENANT une vraie collection que tu as maintenue (chez Oodrive ou Profil Tech : parcours complet, variables, négatifs, Runner). Prépare son prénom, trois détails vrais (un piège de variables global, un CSV de bornes, un test de schema) et une conséquence chiffrée si tu en as une.</div>
+  </section>
+
+  <!-- ================================================================ -->
+  <section id="tests">
+    <h2 class="sec"><span class="n">03</span> Les tests qui valent — et le code qui va avec</h2>
+    <div class="grid2">
+      <div class="card-pad">
+        <b style="font-size:.95rem">Contrat &amp; forme</b>
+        <p style="font-size:.86rem;color:var(--muted);line-height:1.6;margin:.35rem 0 .3rem">Le code HTTP n'est qu'une couche. Sur chaque réponse qui compte : types des champs d'argent, présence des champs requis, enums de statut, en-têtes de traçabilité.</p>
+<pre class="code"><span class="f">pm.test</span>(<span class="s">"Montant : chaîne à 2 décimales"</span>, () =&gt; {
+  <span class="k">const</span> t = pm.response.json();
+  pm.expect(t.amount).to.match(<span class="s">/^\d+\.\d{2}$/</span>);
+  pm.expect(t).property(<span class="s">"currency"</span>).to.eql(pm.variables.get(<span class="s">"currency"</span>));
+});
+<span class="f">pm.test</span>(<span class="s">"P95 : moins de 800 ms"</span>, () =&gt; {
+  pm.expect(pm.response.responseTime).to.be.below(<span class="f">800</span>);
+});</pre>
+        <p style="font-size:.83rem;color:var(--dim);line-height:1.6">La première assertion aurait attrapé le <code>"12.5"</code> de la fiche Charles §3 — côté serveur, avant qu'il n'atteigne un écran. Une seule ligne, un bug de format de moins.</p>
+      </div>
+      <div class="card-pad">
+        <b style="font-size:.95rem">Valeurs &amp; enchaînement</b>
+        <p style="font-size:.86rem;color:var(--muted);line-height:1.6;margin:.35rem 0 .3rem">Le test fort compare l'aval à l'amont : ce que j'ai envoyé doit revenir, la liste doit contenir ce que j'ai créé, la suppression doit être une mort vérifiée — pas un 204 de courtoisie.</p>
+<pre class="code"><span class="c">// après POST — GET /v1/transfers?status=scheduled</span>
+<span class="f">pm.test</span>(<span class="s">"Le virement créé est listé"</span>, () =&gt; {
+  <span class="k">const</span> ids = pm.response.json().transfers.map(t =&gt; t.id);
+  pm.expect(ids).to.include(pm.variables.get(<span class="s">"transferId"</span>));
+});
+<span class="c">// DELETE puis GET → 404 avec code métier, pas juste 404</span>
+<span class="f">pm.test</span>(<span class="s">"Suppression vérifiée"</span>, () =&gt; {
+  <span class="k">const</span> e = pm.response.json().error;
+  pm.expect(pm.response.code).to.eql(<span class="f">404</span>);
+  pm.expect(e.code).to.eql(<span class="s">"TRANSFER_NOT_FOUND"</span>);
+});</pre>
+        <p style="font-size:.83rem;color:var(--dim);line-height:1.6">Et le négatif roi : montant négatif <b>par l'API</b> → 400 attendu. La fiche Charles montre comment on le découvre manuellement ; ici il devient une régression qui ne se oublie pas.</p>
+      </div>
+    </div>
+    <div class="card-pad" style="margin-top:.9rem">
+      <b style="font-size:.95rem">Pre-request : ce qui rend la requête honnête</b>
+<pre class="code"><span class="c">// Date d'exécution = demain, calculée à chaque run — la requête reste vraie dans six mois</span>
+<span class="k">const</span> demain = <span class="k">new</span> Date(Date.now() + 864e5).toISOString().slice(<span class="f">0</span>, <span class="f">10</span>);
+pm.variables.set(<span class="s">"executionDate"</span>, demain);
+<span class="c">// Clé d'idempotence fraîche par itération (le client doit pouvoir rejouer SANS dupliquer)</span>
+pm.variables.set(<span class="s">"Idempotency-Key"</span>, (pm.variables.get(<span class="s">"iteration"</span>) || <span class="f">0</span>) + <span class="s">"-test"</span>);
+<span class="c">// Signature HMAC si le contrat la demande (crypto-js dispo dans Postman)</span></pre>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <section id="bugs">
+    <h2 class="sec"><span class="n">04</span> Bugs travaillés — ce que Postman démasque que l'IHM ne voit pas</h2>
+
+    <div class="bug sev-high">
+      <h3>1 · Le 200 qui a changé de nom (dérive de contrat)</h3>
+      <div class="badges"><span class="badge demo">exemple travaillé</span><span class="badge p1">P1</span><span class="badge">schema test</span></div>
+      <div class="row"><b>Symptôme</b><span>Version de l'appli mobile « vide » le portefeuille d'un coup : le champ <code>items</code> est devenu <code>elements</code> côté back. Le client mobile n'a rien redeployé — l'API a cassé un contrat sans versionner. Tous les tests « code 200 » du monde étaient verts.</span></div>
+      <div class="row"><b>Le test qui tue</b><span>Un test de contrat sur la forme (champs requis + types) passe au rouge dès la réponse suspecte, sur staging, avant la prod. Et la règle d'équipe qui découle : un champ qui part = une version d'API, une période de chevauchement, ou un BFF qui traduit.</span></div>
+      <div class="row"><b>Leçon</b><span>« Ça répond » n'est pas « ça respecte le contrat ». Mon premier test sur chaque endpoint d'argent est une assertion de forme, pas de statut.</span></div>
+    </div>
+
+    <div class="bug">
+      <h3>2 · La devise qui n'était pas celle du marché (Accor)</h3>
+      <div class="badges"><span class="badge demo">exemple travaillé</span><span class="badge p2">P2 multi-devises</span><span class="badge">environments</span></div>
+      <div class="row"><b>Scénario</b><span>Cinq environnements marché (EUR/USD/INR/AED/JPY), mêmes requêtes, variables différentes. Un run croisé fait hurler INR : la recherche renvoie <code>currency: "EUR"</code> alors que le marché demandé est l'Inde — le test compare la devise de la réponse à la variable <code>{{currency}}</code> de l'environnement, point. L'IHM affichait un prix sans devise visible, personne ne voyait rien.</span></div>
+      <div class="row"><b>Leçon</b><span>Un produit multi-pays se teste en matrice : le même parcours, N marchés, un run. Ce sont des variables, pas un surcoût.</span></div>
+    </div>
+
+    <div class="bug">
+      <h3>3 · Pagination : page 0 ou page 1 ?</h3>
+      <div class="badges"><span class="badge demo">exemple travaillé</span><span class="badge p2">P2</span><span class="badge">runner</span></div>
+      <div class="row"><b>Scénario</b><span>L'appli liste les 20 derniers mouvements ; le contrat dit <code>page</code> dès 1, l'appli envoie 0, l'API tolère 0 comme 1 — donc la page 2 saute un lot entier de transactions, jamais testée parce que le jeu de test comptait moins d'une page. Le Runner avec un jeu de 25 mouvements et l'assertion « page 1 ∩ page 2 = ∅ » fait tomber la tolérance silencieuse.</span></div>
+      <div class="row"><b>Leçon</b><span>Les bornes d'une API ne sont jamais « au pif » : la liste vide, la page 0, la page au-delà de la fin, la taille de page max. Chacune a son itération dans le CSV.</span></div>
+    </div>
+
+    <div class="bug">
+      <h3>4 · Le code d'erreur que personne n'a lu (BforBank)</h3>
+      <div class="badges"><span class="badge demo">exemple travaillé</span><span class="badge p2">P2</span><span class="badge">négatifs</span></div>
+      <div class="row"><b>Scénario</b><span>Solde insuffisant : l'API répond 403 avec <code>code: "902"</code>. La doc dit « 403 = droit manquant ». Le mobile, lui, affiche « vous n'avez pas les droits » à un client qui a simplement un solde insuffisant — techniquement tout le monde respecte sa moitié du contrat, et le client part fâché. Le test nomme l'erreur (<code>e.code === "INSUFFICIENT_FUNDS"</code>) : il était rouge depuis le premier jour, quelqu'un l'avait juste « mis en attendant ».</span></div>
+      <div class="row"><b>Leçon</b><span>Un code d'erreur non documenté est une anomalie de contrat, pas un détail d'implémentation. Le message visible par l'utilisateur est dans la chaîne de test.</span></div>
+    </div>
+
+    <div class="bug sev-high">
+      <h3>5 · Le double-débit par retry (Accor — même bête que Charles §5)</h3>
+      <div class="badges"><span class="badge demo">exemple travaillé</span><span class="badge p1">P1</span><span class="badge">idempotence</span></div>
+      <div class="row"><b>Scénario</b><span>Le serveur refuse bien le doublon <i>avec la même clé d'idempotence</i> — vérifié en envoyant la requête deux fois dans Postman. Le bug était côté client (nouvelle clé à chaque retry réseau), invisible en tests « un clic = une requête ». Postman n'a pas trouvé le bug : il a <b> innocenté le serveur</b>, et ça a réorienté l'enquête en dix minutes au lieu de trois jours.</span></div>
+      <div class="row"><b>Leçon</b><span>Séparer les couches est le métier : la collection prouve qui est coupable. (Et « Postman dit que l'API est propre » est une phrase de réunion qui fait gagner des après-midi.)</span></div>
+    </div>
+
+    <div class="bug sev-ux">
+      <h3>6 · Le compte saisi qu'on ne peut pas avoir (mock)</h3>
+      <div class="badges"><span class="badge demo">exemple travaillé</span><span class="badge mock">mock server</span><span class="badge p2">résilience</span></div>
+      <div class="row"><b>Scénario</b><span>L'état « compte gelé — saisie administrative » : pas de données staging, pas de recette possible, et l'équipe support dit que ça arrive vraiment. J'ajoute l'exemple au mock (statut <code>GELAISIE_AT</code>, raison <code>SAISIE_AT</code>), la variable <code>base_url</code> de l'appli de test pointe dessus, et le parcours se teste dès l'après-midi — bandeau, blocage des virements, message d'erreur. Quand le vrai back livrera l'état, même grille rejouée sans le mock.</span></div>
+      <div class="row"><b>Leçon</b><span>Le mock n'est pas un jouet de dev : c'est un levier de planning. Il transforme un « on verra quand le back sera prêt » en « testé, ticket fermé, prêt pour la recette ».</span></div>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <section id="maquette">
+    <h2 class="sec"><span class="n">05</span> À quoi ressemble la scène — maquette fidèle d'une collection en run</h2>
+    <p style="font-size:.9rem;color:var(--muted);max-width:70ch">Reconstitution HTML/CSS : collection arborescente à gauche, requête « virement programmé » à droite avec ses tests et son résultat — deux assertions vertes, une rouge, exactement ce que l'on raconte au daily.</p>
+    <div class="mock" role="img" aria-label="Maquette de l'interface de Postman : collection à gauche, requête POST avec corps JSON, tests et résultat 3/4 en bas">
+      <div class="win-bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span class="t">Postman — BforBank API · collection « Virement programmé »</span></div>
+      <div class="envbar">
+        <span class="eye">👁</span>
+        <span class="env">BforBank · staging ▾</span>
+        <span>base_url = https://api.bforbank-staging.fr</span>
+        <span class="secret">password •••••••• (masked)</span>
+        <span style="color:#0a7d6f;font-weight:700">mock ▸ off</span>
+      </div>
+      <div class="pm-cols">
+        <div class="side">
+          <div class="coll">📁 BforBank API</div>
+          <div class="fld">▾ Auth</div>
+          <div class="req"><span class="m post">POST</span> login · jeton → variable</div>
+          <div class="fld">▾ Comptes</div>
+          <div class="req"><span class="m">GET</span> solde de départ</div>
+          <div class="fld">▾ Virements ▸ programmé</div>
+          <div class="req sel"><span class="m post">POST</span> transferts (201)</div>
+          <div class="req"><span class="m">GET</span> transfert par id</div>
+          <div class="req"><span class="m">GET</span> liste scheduled</div>
+          <div class="req"><span class="m del">DEL</span> annule puis vérifie 404</div>
+          <div class="fld">▾ Négatifs</div>
+          <div class="req"><span class="m post">POST</span> montant −50 → 400</div>
+          <div class="req"><span class="m post">POST</span> date passée → 422</div>
+          <div class="fld">▸ Runner · virements-data.csv</div>
+        </div>
+        <div class="main">
+          <div class="reqline"><span class="verb">POST</span><span class="url"><i>{{base_url}}</i>/v1/accounts/<i>{{accountId}}</i>/transfers</span><span class="send">Envoyer ▸</span></div>
+          <div class="tabs"><b>Body</b><span>Params</span><span>Headers</span><b>Tests</b><span>Settings</span></div>
+          <div class="body">{ <span class="k">"amount"</span>: <span class="s"><span class="bad">"12.5"</span></span>, <span class="k">"currency"</span>: <span class="s">"EUR"</span>,<br>
+&nbsp;&nbsp;<span class="k">"executionDate"</span>: <span class="s">"{{executionDate}}"</span>, <span class="k">"beneficiaryId"</span>: <span class="s">"{{beneficiaryId}}"</span> }</div>
+          <div class="tests"><span class="cm">// 4 assertions : contrat, valeur exacte, erreur métier, budget</span><br>
+pm.test("201 + id retourné") ✓ &nbsp;·&nbsp; pm.test("amount = 2 décimales") ✗<br>
+pm.test("executionDate inchangée") ✓ &nbsp;·&nbsp; pm.test("p95 &lt; 800 ms") ✓</div>
+        </div>
+      </div>
+      <div class="results">
+        <span class="ring"></span>
+        <span><span class="pass">3 passed</span> · <span class="fail">1 failed</span> — « amount : chaîne à 2 décimales » : attendu <b>"12.50"</b>, reçu <b>"12.5"</b></span>
+        <span class="meta">Response 201 · 402 ms · Runner itération 3/14 (montant 12.50)</span>
+      </div>
+    </div>
+    <p style="font-size:.84rem;color:var(--dim)">La phrase au daily : « la régression API est rouge depuis hier soir — le montant repart en chaîne à une décimale, même famille que le bug d'affichage qu'on avait eu. Le contrat est cassé avant l'écran. »</p>
+  </section>
+
+  <!-- ================================================================ -->
+  <section id="data">
+    <h2 class="sec"><span class="n">06</span> Les données pilotent — CSV, Runner, matrice de cas</h2>
+    <div class="card-pad">
+<pre class="code"><span class="c"># virements-data.csv — une ligne = une itération, l'attendu est dans le jeu</span>
+compte,montant,executionDate,attendu
+C-TE-4001,12.50,+1d,201
+C-TE-4001,1000.01,+1d,201        <span class="c"># la borne du bug « 1 000 » (fiche Charles §3)</span>
+C-TE-4001,9999999.99,+1d,201     <span class="c"># plafond contractuel, pas plafond client</span>
+C-TE-4001,0.00,+1d,400
+C-TE-4001,-50.00,+1d,400         <span class="c"># le miroir serveur du refus clavier</span>
+C-TE-4001,12.50,-1d,422          <span class="c"># date dans le passé</span>
+C-TE-4001,12.50,2026-02-30,422   <span class="c"># date inexistante</span>
+C-TE-7777,500.00,+1d,403         <span class="c"># compte gelé (saisie) → code métier GELAISIE</span>
+<span class="c"># + matrice marchés (Accor) : même CSV en 5 environnements, variable currency</span></pre>
+      <div class="tscroll"><table class="us-table" style="margin-top:.4rem">
+        <thead><tr><th>Cas</th><th>Pourquoi il est citoyen, pas décoratif</th></tr></thead>
+        <tbody>
+          <tr><td><b>Bornes du contrat</b></td><td>1 000,01 : le seuil où les formats de nombre divergent (millier + décimale), le point de contact de deux bugs réels.</td></tr>
+          <tr><td><b>Négatifs</b></td><td>Chaque refus d'IHM a son jumeau API. Si le 400 n'existe pas, le négatif est rouge — et il doit le rester.</td></tr>
+          <tr><td><b>Date</b></td><td>Calculée en pre-request (rejouable) ; 30/02 et -1j prouvent que le serveur ne fait pas confiance au client.</td></tr>
+          <tr><td><b>Compte gelé</b></td><td>Introuvable en staging → ligne dédiée vers le mock. La matrice l'inclut quand même : l'état existe dans la vraie vie.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <section id="mock">
+    <h2 class="sec"><span class="n">07</span> Mock server — tester l'état, pas seulement la réponse</h2>
+    <div class="grid2">
+      <div class="card-pad">
+        <b style="font-size:.95rem">Publier l'exemple, brancher l'appli</b>
+        <p style="font-size:.87rem;color:var(--muted);line-height:1.65;margin:.4rem 0">Sur l'exemple d'une réponse (celle du compte saisi, celle du 500, celle de la liste vide), Postman publie une URL <code>postman-echo-like</code> avec une clé d'API. L'appli de test, elle, lit sa variable <code>base_url</code> : on la pointe vers le mock, on redémarre l'appli, et l'écran d'état est testable dans l'heure.</p>
+        <p style="font-size:.84rem;color:var(--dim);line-height:1.6">Les mêmes règles s'appliquent que pour Map Local (fiche Charles) : le mock est une prothèse documentée, retirée avant le re-test, jamais un environnement de recette.</p>
+      </div>
+      <div class="card-pad">
+        <b style="font-size:.95rem">Ce que le mock rend possible</b>
+        <ul style="font-size:.87rem;color:var(--muted);line-height:1.75;margin:.3rem 0 0;padding-left:1.1rem">
+          <li>Le back en retard : le contrat signé suffit à tester l'écran.</li>
+          <li>Les hasards de la vie client : saisie AT, compte clos, quasi-décimal de devise à 0 décimale (JPY).</li>
+          <li>La panne propre comme la panne sale : 500 avec corps, 500 sans corps, délai 30 s.</li>
+          <li>Une démo sans risque : l'écran d'erreur qu'on ne veut pas provoquer chez la vraie banque.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <section id="newman">
+    <h2 class="sec"><span class="n">08</span> Newman — la régression qui ne dépend pas de ma bonne volonté</h2>
+    <div class="card-pad">
+<pre class="code"><span class="c"># Local : la collection s'exécute hors de l'interface, mêmes tests, même vérité</span>
+newman run bforbank-virements.postman_collection.json \
+  -e bforbank-staging.postman_environment.json \
+  -d virements-data.csv \
+  --reporters cli,junit --reporter-junit-name newman.xml \
+  --bail                     <span class="c"># premier rouge = stop : le pipeline ne ment pas</span>
+
+<span class="c"># CI (.gitlab-ci.yml) — la régression API vit avec le code, pas dans mes favoris</span>
+api-regression:
+  stage: test
+  image: postman/newman
+  script:
+    - newman run ... --reporters junit
+  artifacts: { reports: { junit: newman.xml } }</pre>
+      <p style="font-size:.87rem;color:var(--muted);line-height:1.65;margin:.5rem 0 0">Ce que ça change dans l'équipe : le rouge arrive dans la merge request du fautif, pas trois semaines plus tard dans un écran mobile. Les secrets restent hors du dépôt (variables CI injectées) ; l'export de collection ne contient que des <code>{{variables}}</code> — un jeton recopié en dur dans une collection partagée est une fuite, je le traite comme tel.</p>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <section id="entretien">
+    <h2 class="sec"><span class="n">09</span> « Et vous, Postman ? » — les six questions qui viennent</h2>
+    <div class="qa-mini"><details><summary>Comment enchaînez-vous les requêtes (auth, ids) ?</summary><div class="a">
+      <span class="accro">« Le test d'une requête pousse la valeur dont la suivante a besoin dans une variable ; la suite hérite et s'auto-alimente. »</span>
+      Jeton extrait du login → Bearer hérité du dossier ; identifiant créé → vérifié par GET/DELETE. Portée maîtrisée (collection pour un run, environnement pour le contexte) — et les secrets en masked, jamais en dur dans la collection exportée.
+    </div></details></div>
+    <div class="qa-mini"><details><summary>Quel type de test écrivez-vous ?</summary><div class="a">
+      <span class="accro">« Quatre étages : code HTTP, forme du contrat, valeur exacte, temps. Le code HTTP seul ne protège rien. »</span>
+      Exemple à citer : une assertion <code>amount</code> au format <code>/^\d+\.\d{2}$/</code> a rattrapé une dérive de format que trois tests « 200 ok » laissaient passer. Le négatif (400/422 + code métier nommé) compte comme un cas citoyen.
+    </div></details></div>
+    <div class="qa-mini"><details><summary>Environnements et secrets : comment vous y prenez-vous ?</summary><div class="a">
+      <span class="accro">« Une collection, zéro URL en dur ; un environnement par contexte ; les secrets en masked et injectés en CI. »</span>
+      staging/prod/mock = un sélecteur. Les identifiants de test appartiennent à un compte de test dédié. Si un jeton se retrouve en dur dans un export, c'est une fuite à révoquer, pas un détail.
+    </div></details></div>
+    <div class="qa-mini"><details><summary>Comment testez-vous un état que la staging ne peut pas produire ?</summary><div class="a">
+      <span class="accro">« Mock server sur l'exemple du contrat, l'appli de test pointe sa variable base_url dessus — l'état existe quand j'en ai besoin. »</span>
+      Compte saisi, service 500, liste vide. Et la discipline qui va avec : règle documentée, retirée avant le re-test définitif.
+    </div></details></div>
+    <div class="qa-mini"><details><summary>Quelle est votre routine de non-régression ?</summary><div class="a">
+      <span class="accro">« La collection est un livrable d'équipe : importée du contrat OpenAPI, rejouée en Runner sur données, Newmansée en CI avec rapport JUnit. »</span>
+      Une collection se review comme du code, elle vit dans le dépôt, elle rougit dans la MR du fautif. Si elle n'existe que sur mon poste, elle n'existe pas.
+    </div></details></div>
+    <div class="qa-mini"><details><summary>Postman ou un framework de tests API maison ?</summary><div class="a">
+      <span class="accro">« Postman pour la vitesse et la lisibilité d'équipe ; le code quand la logique sort de son rayon. »</span>
+      Ce qui dépasse : boucles conditionnelles complexes, parallélisme fin, tests de charge (k6, le voisin de Postman), contrats versionnés (Pact/Dredd). La bonne réponse n'est pas tribale : c'est celle qui tient en CI et qu'un nouvel arrivant comprend en dix minutes.
+    </div></details></div>
+  </section>
+
+  <!-- ================================================================ -->
+  <section id="memo">
+    <h2 class="sec"><span class="n">10</span> Mémo — six lignes, dans le taxi</h2>
+    <div class="memo6"><ul>
+      <li><b>Collection = livrable</b> : importée d'OpenAPI, versionnée, relue comme du code, pas mes favoris personnels.</li>
+      <li><b>Le jeton circule</b> : test qui extrait → variable → requête suivante ; secrets masked, jamais en dur dans l'export.</li>
+      <li><b>Quatre étages de test</b> : code HTTP, forme du contrat, valeur exacte (regex du montant), temps — le 200 seul ne protège rien.</li>
+      <li><b>Négatifs citoyens</b> : montant négatif par l'API → 400 attendu ; code d'erreur nommé et documenté.</li>
+      <li><b>Mock</b> pour l'état impossible (saisie AT), retiré avant le re-test ; <b>Runner</b> sur CSV pour les bornes.</li>
+      <li><b>Newman en CI</b>, JUnit dans la MR : le rouge arrive chez le fautif, pas dans un écran trois semaines plus tard.</li>
+    </ul></div>
+    <div class="tool-foot">
+      <span>Fiche liée :</span>
+      <a href="charles.html">Charles Proxy — proxy, breakpoints, throttle, preuves</a>
+      <a href="index.html">Retour au dossier complet</a>
+      <span style="margin-left:auto">Exemples marqués « travaillé » = scénarios de démonstration. Les ✎ restent à remplacer par du vécu.</span>
+    </div>
+  </section>
+</div>
+</body>
+</html>

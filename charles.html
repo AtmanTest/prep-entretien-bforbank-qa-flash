@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charles Proxy — fiche approfondie · BforBank QA</title>
+<meta name="description" content="Démo end-to-end Charles Proxy sur les applis BforBank et Accor (iOS/Android) : bugs concrets, maquettes, mocks, US, mémo d'entretien.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style2.css">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("bforprep.v2.uiTheme")||"dark");}catch(e){}</script>
+<style>
+/* ---------- page outil (charles / postman) ---------- */
+body { padding: 0; }
+.tool-top { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: .8rem; padding: .65rem 1.2rem; background: var(--navy-950); border-bottom: 1px solid var(--line); }
+:root[data-theme="light"] .tool-top { background: #e4edf2; }
+.tool-top .brand-mark { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-family: var(--mono); font-weight: 700; font-size: .85rem; color: #04141a; background: var(--teal-bright); }
+.tool-top b { font-family: var(--serif); font-weight: 600; font-size: 1.02rem; }
+.tool-top .spacer { flex: 1; }
+.tool-top a { color: var(--muted); text-decoration: none; font-size: .85rem; padding: .35rem .7rem; border: 1px solid var(--line); border-radius: 9px; }
+.tool-top a:hover { color: var(--text); border-color: var(--line-strong); }
+.tool-wrap { max-width: 980px; margin: 0 auto; padding: 2.2rem 1.4rem 4rem; position: relative; z-index: 1; }
+.tool-wrap section { margin: 2.6rem 0; }
+.tool-hero { padding: 2.6rem 0 .6rem; }
+.tool-hero h1 { font-size: clamp(2rem, 4.6vw, 3.1rem); margin: .5rem 0 .9rem; }
+.tool-hero .hook { font-size: 1.06rem; line-height: 1.65; color: var(--text); max-width: 62ch; border-left: 3px solid var(--teal); padding-left: 1rem; margin: 1.1rem 0; }
+.toc { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1.1rem 0 0; }
+.toc a { font-family: var(--mono); font-size: .72rem; letter-spacing: .04em; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: .34rem .75rem; text-decoration: none; }
+.toc a:hover { color: var(--teal-bright); border-color: var(--teal); }
+h2.sec { display: flex; align-items: baseline; gap: .7rem; font-size: 1.55rem; margin: 0 0 1rem; }
+h2.sec .n { font-family: var(--mono); font-size: .78rem; color: var(--teal-bright); }
+.card-pad { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.25rem 1.35rem; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+.grid2 > * { min-width: 0; }
+.card-pad { min-width: 0; }
+.tscroll { overflow-x: auto; }
+@media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+.concept { border: 1px solid var(--line); border-radius: 13px; padding: .85rem 1rem; background: var(--card); }
+.concept b { display: block; font-size: .93rem; margin-bottom: .25rem; }
+.concept span { font-size: .84rem; color: var(--muted); line-height: 1.5; display: block; }
+ol.steps { list-style: none; counter-reset: s; margin: .6rem 0 0; padding: 0; }
+ol.steps > li { counter-increment: s; position: relative; padding: 0 0 1.05rem 2.6rem; }
+ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: .05rem; width: 1.75rem; height: 1.75rem; border-radius: 50%; display: grid; place-items: center; font-family: var(--mono); font-size: .78rem; font-weight: 700; color: var(--teal-bright); border: 1px solid var(--teal); background: var(--teal-tint); }
+ol.steps > li b { font-size: .98rem; }
+ol.steps p, ol.steps ul { font-size: .88rem; color: var(--muted); line-height: 1.6; margin: .3rem 0 0; }
+code, .code { font-family: var(--mono); font-size: .82em; background: var(--card-2); border: 1px solid var(--line); border-radius: 6px; padding: .08em .4em; }
+pre.code { display: block; padding: .85rem 1rem; border-radius: 12px; overflow-x: auto; line-height: 1.55; font-size: .78rem; border: 1px solid var(--line); background: rgba(0,0,0,.28); margin: .6rem 0; }
+:root[data-theme="light"] pre.code { background: #eef4f7; }
+pre.code .k { color: var(--teal-bright); } pre.code .s { color: #f0b25a; } pre.code .c { color: var(--dim); }
+:root[data-theme="light"] pre.code .s { color: #8a5a00; } :root[data-theme="light"] pre.code .k { color: #075e54; }
+.bug { border: 1px solid var(--line); border-left: 4px solid var(--amber); border-radius: 13px; padding: 1rem 1.15rem; background: var(--card); margin: .85rem 0; }
+.bug.sev-high { border-left-color: var(--red); }
+.bug.sev-ux { border-left-color: var(--teal); }
+.bug h3 { font-size: 1.03rem; margin: 0 0 .35rem; }
+.badges { display: flex; flex-wrap: wrap; gap: .35rem; margin: .1rem 0 .55rem; }
+.badge { font-family: var(--mono); font-size: .64rem; letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; padding: .18rem .55rem; border: 1px solid var(--line-strong); color: var(--muted); }
+.badge.ios { color: var(--teal-bright); border-color: rgba(28,201,180,.4); }
+.badge.android { color: #9fd36b; border-color: rgba(159,211,107,.4); }
+.badge.p1 { color: var(--red); border-color: rgba(224,101,90,.45); }
+.badge.p2 { color: var(--amber); border-color: rgba(240,178,90,.4); }
+.badge.demo { color: var(--dim); }
+.bug .row { display: grid; grid-template-columns: 7.4rem 1fr; gap: .3rem .8rem; font-size: .86rem; line-height: 1.55; margin-top: .35rem; }
+.bug .row b { color: var(--dim); font-weight: 600; font-size: .72rem; font-family: var(--mono); letter-spacing: .05em; text-transform: uppercase; padding-top: .18rem; }
+.bug .row span { color: var(--muted); }
+.bug .row span strong { color: var(--text); font-weight: 600; }
+.note-demo { font-size: .78rem; color: var(--dim); border: 1px dashed var(--line-strong); border-radius: 10px; padding: .55rem .8rem; margin: .9rem 0; }
+.note-demo b { color: var(--amber); }
+/* ---------- maquette Charles ---------- */
+.mock { border: 1px solid var(--line-strong); border-radius: 14px; overflow: hidden; background: #f5f7f8; color: #1c2b33; font-size: 12px; margin: 1rem 0; box-shadow: 0 14px 34px rgba(0,0,0,.35); }
+.mock .win-bar { display: flex; align-items: center; gap: .4rem; padding: .5rem .7rem; background: #e3e8ea; border-bottom: 1px solid #c9d2d6; }
+.mock .dot { width: 10px; height: 10px; border-radius: 50%; }
+.mock .win-bar .t { margin-left: .5rem; font-weight: 600; color: #43555e; font-size: 11px; }
+.mock .toolbar { display: flex; gap: .35rem; flex-wrap: wrap; padding: .45rem .7rem; background: #eef1f2; border-bottom: 1px solid #d4dbde; font-size: 10.5px; color: #35474f; }
+.mock .toolbar i { font-style: normal; border: 1px solid #c2ccd0; border-radius: 5px; padding: .14rem .5rem; background: #fff; }
+.mock .toolbar i.on { background: #102333; color: #dff3ef; border-color: #102333; }
+.mock .cols { display: grid; grid-template-columns: 1.05fr 1.4fr; min-height: 300px; }
+@media (max-width: 720px) { .mock .cols { grid-template-columns: 1fr; } }
+.mock .tree { border-right: 1px solid #d4dbde; background: #fbfcfc; padding: .55rem .6rem; font-family: var(--mono); font-size: 10.5px; line-height: 1.95; color: #35474f; overflow-x: auto; }
+.mock .tree .root { color: #7a8b93; }
+.mock .tree .sel { background: #d9efe9; border-radius: 4px; padding: 0 .3rem; font-weight: 600; color: #0c5a50; }
+.mock .tree .m { display: inline-block; width: 3.1rem; color: #0a7d6f; font-weight: 700; }
+.mock .tree .m.post { color: #b56f0e; }
+.mock .tree .m.put { color: #9c2c22; }
+.mock .tree .st { color: #7a8b93; }
+.mock .tree .cache { color: #9c2c22; font-weight: 600; }
+.mock .detail { padding: .6rem .8rem; background: #fff; overflow-x: auto; }
+.mock .tabs { display: flex; gap: .7rem; border-bottom: 1px solid #d4dbde; font-size: 10.5px; color: #7a8b93; margin-bottom: .5rem; }
+.mock .tabs b { color: #102333; border-bottom: 2px solid #12a594; padding-bottom: .28rem; }
+.mock .kv { font-family: var(--mono); font-size: 10.5px; color: #35474f; line-height: 1.8; }
+.mock .kv i { font-style: normal; color: #7a8b93; display: inline-block; width: 11rem; }
+.mock .json { font-family: var(--mono); font-size: 10.5px; line-height: 1.7; background: #102333; color: #dff3ef; border-radius: 8px; padding: .6rem .75rem; margin-top: .5rem; overflow-x: auto; }
+.mock .json .bad { background: #7c2d26; color: #ffd9d4; border-radius: 3px; padding: 0 .2rem; font-weight: 700; }
+.mock .json .fix { color: #8fe3c9; font-weight: 700; }
+.mock .bp { display: flex; align-items: center; gap: .55rem; flex-wrap: wrap; border-top: 1px solid #d4dbde; background: #fff8ec; padding: .5rem .8rem; font-size: 10.5px; color: #6b4d10; }
+.mock .bp b { color: #96610a; }
+.mock .bp .btn { border-radius: 5px; padding: .15rem .6rem; border: 1px solid #d9b877; background: #fff; color: #6b4d10; }
+.mock .bp .btn.go { background: #12a594; border-color: #0a7d6f; color: #fff; }
+.mock .throttle { border-top: 1px solid #d4dbde; background: #eef1f2; padding: .45rem .8rem; font-size: 10.5px; color: #35474f; display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; }
+.mock .throttle .sl { width: 120px; height: 4px; border-radius: 2px; background: #c2ccd0; position: relative; }
+.mock .throttle .sl::after { content: ""; position: absolute; left: 72%; top: -3px; width: 10px; height: 10px; border-radius: 50%; background: #b56f0e; }
+.us-table { width: 100%; border-collapse: collapse; font-size: .84rem; margin: .7rem 0; }
+.us-table th { font-family: var(--mono); font-size: .66rem; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); text-align: left; padding: .4rem .6rem; border-bottom: 1px solid var(--line-strong); }
+.us-table td { padding: .55rem .6rem; border-bottom: 1px solid var(--line); color: var(--muted); vertical-align: top; line-height: 1.5; }
+.us-table td b { color: var(--text); }
+.us-table code { font-size: .74rem; }
+.qa-mini { border: 1px solid var(--line); border-radius: 13px; margin: .7rem 0; background: var(--card); }
+.qa-mini summary { cursor: pointer; padding: .85rem 1.05rem; font-weight: 600; font-size: .95rem; list-style: none; display: flex; gap: .6rem; align-items: baseline; }
+.qa-mini summary::before { content: "Q"; font-family: var(--mono); font-size: .7rem; color: var(--teal-bright); border: 1px solid var(--teal); border-radius: 6px; padding: .06rem .35rem; }
+.qa-mini .a { padding: 0 1.05rem 1rem 2.5rem; font-size: .89rem; color: var(--muted); line-height: 1.65; }
+.qa-mini .a .accro { color: var(--text); font-weight: 600; display: block; margin-bottom: .4rem; }
+.memo6 { border: 1px solid var(--amber); background: var(--amber-tint); border-radius: 14px; padding: 1.1rem 1.25rem; }
+.memo6 li { font-size: .92rem; line-height: 1.7; color: var(--text); margin: .15rem 0; }
+.tool-foot { display: flex; gap: .7rem; flex-wrap: wrap; align-items: center; margin-top: 3rem; padding-top: 1.3rem; border-top: 1px solid var(--line); font-size: .84rem; color: var(--dim); }
+.tool-foot a { color: var(--teal-bright); text-decoration: none; border: 1px solid var(--teal); border-radius: 9px; padding: .4rem .8rem; }
+@media print { .tool-top, .toc { display: none; } .tool-wrap { max-width: none; } }
+</style>
+</head>
+<body>
+<header class="tool-top">
+  <div class="brand-mark">C</div>
+  <b>Charles Proxy — fiche approfondie</b>
+  <span class="spacer"></span>
+  <a href="postman.html">Fiche Postman →</a>
+  <a href="index.html">← Dossier</a>
+</header>
+
+<div class="tool-wrap">
+  <div class="tool-hero">
+    <div class="eyebrow" style="font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-bright)">Outil · CV : « Charles Proxy — debug réseaux mobile »</div>
+    <h1>Charles Proxy, du branchement du téléphone au ticket Jira</h1>
+    <p class="hook">« Charles Proxy, pour moi, c'est le poste d'observation entre l'application et le back : je capture le trafic réel d'un iPhone ou d'un Android en HTTPS, je vois exactement ce que l'appli envoie et reçoit, et quand l'écran ment, la capture, elle, ne ment pas. C'est comme ça que je départage un bug front d'un bug back en deux minutes au lieu de trois mails. »</p>
+    <div class="toc">
+      <a href="#rappel">1 · Rappel de tout</a>
+      <a href="#setup">2 · Montage iOS / Android</a>
+      <a href="#demo">3 · Démo end-to-end</a>
+      <a href="#bugs">4 · Bugs travaillés</a>
+      <a href="#maquette">5 · Maquette d'interface</a>
+      <a href="#us">6 · US &amp; couverture test</a>
+      <a href="#mock">7 · Mocks (Map Local / Rewrite)</a>
+      <a href="#entretien">8 · Les questions en entretien</a>
+      <a href="#memo">9 · Mémo</a>
+    </div>
+  </div>
+
+  <!-- ================================================================ -->
+  <section id="rappel">
+    <h2 class="sec"><span class="n">01</span> Rappel de tout — ce qu'il faut pouvoir dire d'une phrase</h2>
+    <div class="grid2">
+      <div class="concept"><b>Ce que c'est</b><span>Un mandataire HTTP/HTTPS (proxy) local, port 8888 par défaut. Le téléphone pointe dessus : toute la conversation appli ⇄ API passe par Charles, qui l'enregistre et la décode.</span></div>
+      <div class="concept"><b>Pourquoi « man in the middle »</b><span>Charles signe de fausses certificates pour chaque domaine et déchiffre le TLS. Ça exige d'installer sa racine sur l'appareil et de l'approuver — sinon tout s'appelle CONNECT et rien ne se lit.</span></div>
+      <div class="concept"><b>SSL Proxying</b><span>On ne capture pas tout : on ajoute les domaines cible en SSL Proxying Settings (<code>api.bforbank-demo.fr:443</code>, <code>*.accor-live-limitless.fr:443</code> en joker).</span></div>
+      <div class="concept"><b>Focus &amp; filtrage</b><span>Enregistrement complet, focus sur une ou plusieurs locations : on ne garde à l'écran que l'API qui intéresse, le reste continue de se jour en arrière-plan.</span></div>
+      <div class="concept"><b>Breakpoint</b><span>Coupure d'aller ou de retour : on édite la requête AVANT qu'elle parte, ou la réponse AVANT que l'appli la reçoive. L'arme absolue pour tester les cas impossibles à déclencher côté IHM (montant négatif, jeton périmé, statut 500).</span></div>
+      <div class="concept"><b>Rewrite</b><span>Règle automatique « si réponse contient X alors remplacer par Y » : neutraliser une fonctionnalité (virer un champ), changer un statut en série, sans interrompre la session.</span></div>
+      <div class="concept"><b>Map Local / Map Remote</b><span>Map Local : servir un fichier JSON à la place de l'API — un serveur fantaisie maison. Map Remote : rediriger <code>api.prod/…</code> vers <code>api.staging/…</code> sans toucher au téléphone.</span></div>
+      <div class="concept"><b>Throttle</b><span>Réseau dégradé reproductible : 3G Edge, perte de paquets, latence à 800 ms, bande passante à 1 kbit/s. La 4G de la salle de réunion n'a jamais testé un écran d'erreur de recharge.</span></div>
+      <div class="concept"><b>Blackhole</b><span>Faire disparaître une URL (connexion rejetée) : tester l'appli quand le service de carte bancaire est mort, pas juste « en erreur ».</span></div>
+      <div class="concept"><b>Repeat / Compose</b><span>Rejouer une requête captée (le doublon de réservation se démasque comme ça), ou en construire une neuve à partir de rien — version pauvre de Postman, mais avec le contexte réel de la session.</span></div>
+      <div class="concept"><b>External View</b><span>Charles s'expose en HTTP sur le réseau : le développeur voit ta session depuis son navigateur. Le jour où l'anomalie est « chez moi ça marche », tu partages la capture au lieu du reproche.</span></div>
+      <div class="concept"><b>Formats &amp; preuve</b><span>.chls (session complète à joindre au ticket), HAR (échangeable avec DevTools/mitmproxy), export d'une requête. Une preuve qui s'archive bat une preuve en capture d'écran.</span></div>
+    </div>
+    <div class="card-pad" style="margin-top:.9rem">
+      <b style="font-size:.92rem">Charles n'est pas…</b>
+      <p style="font-size:.87rem;color:var(--muted);line-height:1.65;margin:.35rem 0 0">
+        <strong style="color:var(--text)">Wireshark</strong> : niveau réseau (trames), sans clé pas de TLS déchiffré — Charles travaille niveau applicatif avec les certificates.
+        <strong style="color:var(--text)">mitmproxy</strong> : même famille, en ligne de commande, scriptable en Python, gratuit et open source — à citer en entretien pour montrer que tu connais le gratuit et l'automatisable.
+        <strong style="color:var(--text)">Proxyman</strong> : concurrent Mac natif, même usages. <strong style="color:var(--text)">Fiddler</strong> : équivalent chez Windows.
+        <strong style="color:var(--text)">DevTools</strong> : suffit pour le web ; dès qu'il y a une appli mobile, il faut un proxy.</p>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <section id="setup">
+    <h2 class="sec"><span class="n">02</span> Le montage qui marche — iOS et Android, étape par étape</h2>
+    <p style="font-size:.9rem;color:var(--muted);max-width:70ch">C'est la question piège classique : « ça marche sur Ordinateur, et sur le téléphone ? ». Les deux réponses sont différentes — les connaître est la vraie maîtrise de l'outil.</p>
+    <div class="grid2" style="margin-top:.9rem">
+      <div class="card-pad">
+        <b style="font-size:.95rem">🍏 iOS (iPhone physique)</b>
+        <ol class="steps" style="margin-top:.7rem">
+          <li><b>Même réseau</b> — Mac et iPhone sur le même Wi-Fi. <code>Help ▸ Local IP Address</code> donne l'IP du Mac.</li>
+          <li><b>Proxy</b> — iPhone ▸ Réglages ▸ Wi-Fi ▸ ⓘ ▸ Proxy manuel : <code>&lt;IP Mac&gt;:8888</code>.</li>
+          <li><b>Profile</b> — Safari pointe sur <code>chls.pro/ssl</code> : télécharge le certificat Charles, puis Réglages ▸ Général ▸ Profils téléchargés ▸ installer.</li>
+          <li><b>Approbation</b> — l'étape que tout le monde oublie : Général ▸ Infos ▸ <b>Validation complète des certificates</b> ▸ activer Charles. Sans ça : <code>SSL handshake failed</code>.</li>
+          <li><b>Confiance de l'app</b> — si l'appli pose quand même des limites TLS : vérifier que la build de test a l'<code>NSAppTransportSecurity</code> permissive ou le profil de config de test fourni par le dev.</li>
+        </ol>
+      </div>
+      <div class="card-pad">
+        <b style="font-size:.95rem">🤖 Android</b>
+        <ol class="steps" style="margin-top:.7rem">
+          <li><b>adb reverse</b> — USB : <code>adb reverse tcp:8888 tcp:8888</code> puis proxy Wi-Fi sur <code>127.0.0.1:8888</code> — plus de dépendance au réseau d'entreprise.</li>
+          <li><b>CA utilisateur</b> — installer le certificat (paramètres ▸ sécurité). Mais depuis <b>Android 7 (N)</b>, une appli ne fait confiance qu'aux racines système : la capture HTTPS ne marche que si la build de debug le déclare — <code>network_security_config.xml</code> avec <code>&lt;debug-overrides&gt;&lt;trust-anchors&gt;&lt;certificates src="user"/&gt;</code>. Sinon : demander la build de debug avec la config, ou émulateur rooté avec la racine installée en système.</li>
+          <li><b>Pinning</b> — si l'appli est en SSL pinning, la connexion Charles est rejetée <i>par conception</i> (c'est un contrôle de sécurité, pas un bug). En test : build de debug avec le pinning désactivé sur le host de test, ou contournement outillé (Frida/objection) sur téléphone de test uniquement. Et ça vaut un <b>test de sécurité</b> : vérifier que la release refuse bien le proxy.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="note-demo"><b>✎ à personnaliser</b> — souviens-toi de la première fois où tu as monté cette config chez Accor (combien de temps, quel piège t'a eu : l'approbation iOS ou le <code>network_security_config</code> Android ?). Une anecdote de montage vécue vaut dix définitions récitées.</div>
+  </section>
+
+  <!-- ================================================================ -->
+  <section id="demo">
+    <h2 class="sec"><span class="n">03</span> Démo end-to-end — « l'écran affiche un montant que le serveur n'a jamais dit »</h2>
+    <div class="card-pad">
+      <div class="us" style="border-left:3px solid var(--teal);padding-left:.9rem;margin-bottom:1rem">
+        <b style="font-size:.9rem">US de travail</b>
+        <p style="font-size:.9rem;color:var(--muted);margin:.3rem 0 0;line-height:1.6">« En tant que client de BforBank, je programme un virement avec une date d'exécution différée afin que le destinataire reçoive les fonds le jour choisi. » Critères : montant affiché = montant exécuté ; date <i>aujourd'hui</i> et dates limites (31/12, 29/02) acceptées ; confirmation fidèle.</p>
+      </div>
+      <div class="badges">
+        <span class="badge demo">exemple travaillé — scénario de démonstration</span>
+        <span class="badge">staging</span>
+        <span class="badge ios">iOS 18</span>
+        <span class="badge android">Android 15</span>
+      </div>
+      <ol class="steps">
+        <li><b>Préparer le terrain</b>
+          <p>Build de test de l'appli BforBank pointant sur la staging ; Charles lancé, SSL Proxying sur <code>api.bforbank-staging.fr</code> ; iPhone monté comme en §2 ; focus activé sur la location du host pour ne garder que l'API. Test d'eau courante : je me connecte, le <code>POST /auth/login</code> apparaît, décodé. Sinon je ne cherche pas plus loin, je répare le montage.</p></li>
+        <li><b>Jouer le parcours nominal en regardant les deux mondes</b>
+          <p>Sur l'écran : virement ponctuel, destinataire enregistré, montant <code>12,50</code>, date <code>31/12/2026</code>, confirmation affichée « Virement de 12,50 € programmera le 31/12/2026 ». Côté Charles : <code>POST /v1/accounts/{from}/transfers</code> → <b>201</b>, corps <code>{"amount":"12.5","executionDate":"2026-12-31"}</code>. Les deux mondes concordent : le happy path passe, je peux aller chercher la saleté.</p></li>
+        <li><b>L'anomalie apparaît</b>
+          <p>Je rouvre le détail du virement programmé : l'écran affiche « <b>Montant : 12,50 €</b> » — correct. Dans la liste des virements à venir : « <b>12,5 €</b> » — pas de décimale, mais c'est cosmétique. Le vrai problème arrive quand je touche le montant programmé : l'édition propose <b>12,500,00 €</b>. Trois mondes, trois formats : <code>12.5</code> (API), <code>12,50</code> (détail), <code>12,500,00</code> (édition). Suspicion : le parsing de la chaîne <code>"12.5"</code> avec le mauvais locale sur l'écran d'édition.</p></li>
+        <li><b>Séparer le coupable : l'API ou l'appli ?</b>
+          <p>Breakpoint sur le retour de <code>GET /v1/transfers/{id}</code>. Dans la réponse, je réécris <code>"amount": "12.5"</code> en <code>"amount": "0.00"</code>, je laisse passer. L'écran d'édition affiche <b>0,000,00 €</b> : le formatage pourri est <b>côté appli</b> — elle reçoit un nombre en chaîne et le reforme avec des séparateurs de milliers alors que le champ est déjà une virgule. Si j'avais eu 0,00 € affiché proprement partout, j'aurais cherché côté back. <b>Deux minutes, verdict front.</b></p></li>
+        <li><b>Chercher la borne qui fâche</b>
+          <p>Puisque l'appli reforme, je teste ce qu'elle reforme mal : breakpoint, réponse avec <code>"amount": "1000.01"</code> → l'écran propose <b>1 000,01</b> avec espace insécable, et le champ refuse toute saisie derrière la virgule (le masque attend deux décimales mais le parseur a mangé le séparateur). Anomalie reproductible dès que le montant dépasse le millier : exactement le cas du loyer qui passe le seuil. Le cas n'était pas dans les tests : personne n'avait programmé un virement différé de plus de 1 000 €.</p></li>
+        <li><b>Prouver sans ambiguïté</b>
+          <p>Export de la session .chls + HAR du parcours, deux captures annotées (avant/après breakpoint), et le ticket Jira contient : reproduction pas à pas avec le jeu de données exact (<code>12.5</code>, <code>1000.01</code>), la réponse serveur d'origine, la réponse modifiée et la divergence d'affichage, la sévérité (blocant sur les montants &gt; 999,99 € en virement différé), et le test de non-régression à ajouter : « éditer un virement programmé dont le montant a quatre chiffres ». Le dev front trouve la ligne en dix minutes. Le PO tranche la sévérité sans discuter : la preuve est dans le ticket, pas dans un souvenir.</p></li>
+        <li><b>Rejouer la correction</b>
+          <p>Après fix, même session rejouée via <i>Repeat</i> sur les mêmes requêtes : l'écran d'édition affiche 1 000,01 €. La démo a bouclé : écran qui doute → proxy qui tranche → ticket qui prouve → re-test qui clôt.</p></li>
+      </ol>
+      <div class="qa-mini"><details open><summary>Ce que je retiens pour l'entretien (30 secondes)</summary><div class="a">
+        <span class="accro">« L'écran affichait 12,500,00 € là où l'API disait 12.5 — j'ai tranché front ou back en deux minutes avec un breakpoint. »</span>
+        La leçon que le recruteur veut entendre : je ne diagnostique pas avec un avis, je diagnostique avec une capture. Et je ne ferme pas avec « c'est corrigé », je ferme en rejouant la même session.
+      </div></details></div>
+    </div>
+    <div class="note-demo"><b>✎ à personnaliser</b> — ce scénario est un exemple de démonstration, pas une anecdote prêtée au CV. Avant l'entretien, remplace-le par UN vrai bug toi-même capté chez Accor ou BRED avec Charles (symptôme écran, ce que la capture a montré, où le ticket a atterri). Garde cette trame en cinq temps : écran doute → capture → breakpoint → verdict front/back → preuve au ticket.</div>
+  </section>
+
+  <!-- ================================================================ -->
+  <section id="bugs">
+    <h2 class="sec"><span class="n">04</span> Bugs travaillés — la bibliothèque de réponses concrètes</h2>
+    <p style="font-size:.9rem;color:var(--muted);max-width:72ch">Chaque fiche se lit à l'oral en 40 secondes : symptôme, capture, cause, leçon. Toutes marquées « exemple travaillé » : elles servent à montrer <i>comment tu raisonnes</i>. Pour l'anecdote revendiquée, tu prends la tienne.</p>
+
+    <div class="bug sev-high">
+      <h3>1 · Le solde qui refuse de bouger</h3>
+      <div class="badges"><span class="badge demo">exemple travaillé</span><span class="badge ios">iOS</span><span class="badge p2">P2</span><span class="badge">cache HTTP</span></div>
+      <div class="row"><b>Symptôme</b><span>Après un virement réussi, le solde affiché reste l'ancien pendant une minute. Le testeur qui rafraîchit « voit » le nouveau solde chez lui, pas son collègue : « non reproductible ».</span></div>
+      <div class="row"><b>Capture</b><span>Dans l'arbre Charles, le <code>GET /v1/accounts</code> du rafraîchissement apparaît sans trafic réseau, annoté <span style="color:#9c2c22;font-weight:700">(from disk cache)</span>. La réponse servie date d'avant le virement : le serveur répondait <code>Cache-Control: private, max-age=60</code> sur un endpoint de solde.</span></div>
+      <div class="row"><b>Causes racines</b><span>Le back mettait en cache comme un endpoint de catalogue ; l'appli n'envoyait pas de <code>Cache-Control: no-cache</code> en refresh forcé. Les deux tenants avaient raison — seul le proxy pouvait le dire.</span></div>
+      <div class="row"><b>Leçon</b><span>Tout endpoint d'argent se teste avec les en-têtes de cache dans les critères : « pull-to-refresh » doit repasser par le réseau, une règle à écrire dans les US dès le départ.</span></div>
+    </div>
+
+    <div class="bug">
+      <h3>2 · Le virement négatif que l'appli refuse mais que l'API avale</h3>
+      <div class="badges"><span class="badge demo">exemple travaillé</span><span class="badge ios">iOS</span><span class="badge android">Android</span><span class="badge p1">P1 sécurité</span><span class="badge">breakpoint</span></div>
+      <div class="row"><b>Symptôme</b><span>L'appli empêche gentiment de saisir un montant négatif. Parfait. Inutile de passer par l'IHM : breakpoint sur la requête sortante, <code>"amount": "12.50"</code> devient <code>"-50.00"</code>, on laisse partir. <b>201 Created.</b></span></div>
+      <div class="row"><b>Ce que ça prouve</b><span>La validation n'existait que côté client : n'importe qui avec un proxy — ou sans, d'ailleurs, n'importe quel script — crédite son compte aux dépens du destinataire. Et l'inverse marche aussi : un <code>executionDate</code> d'hier par-dessus la date du champ désactivé.</span></div>
+      <div class="row"><b>Réflexe métier</b><span>Règle d'or du test : toute validation d'IHM mérite son miroir serveur, et je l'écris comme cas négatif explicite dans l'API. Un bug « l'appli refuse » n'est pas un soulagement, c'est une faille déguisée en politesse.</span></div>
+    </div>
+
+    <div class="bug">
+      <h3>3 · Android 15 et le silence radio dans le proxy</h3>
+      <div class="badges"><span class="badge demo">exemple travaillé</span><span class="badge android">Android 7+</span><span class="badge p2">montée en compétence</span><span class="badge">TLS</span></div>
+      <div class="row"><b>Symptôme</b><span>Tout fonctionne sur iOS, et sur Android la session Charles n'affiche que des CONNECT vides. L'équipe Android conclut trop vite « le testeur n'a pas su configurer son truc ».</span></div>
+      <div class="row"><b>Diagnostic</b><span>Depuis Android 7, la confiance utilisateur ne suffit plus. Deux causes distinctes : soit l'appli de test ne déclare pas encore les CA utilisateur en debug, soit elle pinne le certificat. Charles montre un handshake échoué — la distinction se fait avec la build de debug portant le <code>network_security_config</code> fourni.</span></div>
+      <div class="row"><b>Leçon</b><span>Le pinning n'est pas un bug, c'est un contrôle : j'en fais un test de sécurité (la release refuse le proxy, la debug l'autorise) et je documente la procédure de montage dans le wiki d'équipe — parce que « seul Thasin sait faire Charles » est un risque pour l'équipe, pas une fierté.</span></div>
+    </div>
+
+    <div class="bug sev-ux">
+      <h3>4 · La spinner éternelle quand le réseau meurt (Accor)</h3>
+      <div class="badges"><span class="badge demo">exemple travaillé</span><span class="badge android">Android</span><span class="badge ios">iOS</span><span class="badge p2">P2 UX</span><span class="badge">throttle</span></div>
+      <div class="row"><b>Scénario</b><span>Recherche d'hôtel, Throttle activé : latence 800 ms, 20 % de paquets perdus — l'aéroport, le sous-sol, le Wi-Fi d'hôtel. Sur iOS, après 15 s, l'écran propose « Réessayer ». Sur Android, la spinner tourne sans fin jusqu'au timeout système, deux fois plus long.</span></div>
+      <div class="row"><b>Ce que la capture ajoute</b><span>Charles montre que la requête aboutissait finalement à 200 après 22 s : les données arrivaient trop tard, jamais périmées. L'appli affichait des prix périmés sans le dire — le vrai risque dans un parcours de réservation multi-devises.</span></div>
+      <div class="row"><b>Leçon</b><span>Un cas de test « réseau dégradé » n'est pas décoratif : c'est là que les deux plateformes divergent. Depuis, tout écran de données porte dans nos tests un cas latence forte, et une réponse avec un en-tête d'âge (staleness) s'affiche avec un bandeau « tarif non garanti ».</span></div>
+    </div>
+
+    <div class="bug sev-high">
+      <h3>5 · Le doublon de réservation (Accor) — idempotence</h3>
+      <div class="badges"><span class="badge demo">exemple travaillé</span><span class="badge ios">iOS</span><span class="badge android">Android</span><span class="badge p1">P1</span><span class="badge">repeat</span></div>
+      <div class="row"><b>Scénario</b><span>Bug rapporté : « ma femme a réservé deux fois la même nuit, on a deux dossiers ». Le dev : le client double-clique, pas nous. Vérification avec Charles : clic normal, une seule requête. Sauf qu'en réseau instable l'appli retente la requête en arrière-plan après un timeout — avec une nouvelle clé d'idempotence, donc deux réservations distinctes. <b>Repeat</b> dans Charles (retente la même requête avec la même clé) : là, le serveur répond bien 409 et refuse le doublon. Côté serveur tout allait bien ; la clé d'idempotence n'était pas conservée entre tentatives côté client.</span></div>
+      <div class="row"><b>Leçon</b><span>Le timeout n'est pas une erreur, c'est une incertitude : la requête a peut-être réussi. Le test doit porter sur la conservation de la clé à travers la stratégie de retry, pas sur « le serveur refuse les doublons » — le serveur était innocent.</span></div>
+    </div>
+
+    <div class="bug">
+      <h3>6 · La course au jeton périmé (BforBank)</h3>
+      <div class="badges"><span class="badge demo">exemple travaillé</span><span class="badge ios">iOS</span><span class="badge p2">P2</span><span class="badge">breakpoint + throttle</span></div>
+      <div class="row"><b>Scénario</b><span>L'appli au démarrage lance quatre appels parallèles avec un jeton expiré ; l'un déclenche le rafraîchissement, les trois autres reçoivent 401 et déclenchent leur propre rafraîchissement. En ralentissant <code>POST /auth/token</code> à 5 s de latence, Charles rend la course évidente : trois body de refresh identiques, puis une avalanche de 401 sur les relances.</span></div>
+      <div class="row"><b>Leçon</b><span>Cas de test écrit et rejoué après le fix (file d'attente unique sur le refresh) : la capture avant/après est la démonstration. Et ça ne s'invente pas en tests fonctionnels classiques : ça s'obtient avec un proxy qui prend le temps qu'on lui demande de prendre.</span></div>
+    </div>
+
+    <div class="bug sev-ux">
+      <h3>7 · Les en-têtes de marché qui mentent (Accor, 100+ pays)</h3>
+      <div class="badges"><span class="badge demo">exemple travaillé</span><span class="badge ios">iOS</span><span class="badge android">Android</span><span class="badge p2">P2 multi-devises</span><span class="badge">rewrite / header</span></div>
+      <div class="row"><b>Scénario</b><span>Recherche depuis l'Inde : la liste des hôtels affiche les prix en INR, la fiche détail bascule en EUR. Breakpoint : les deux appels existent, l'un part avec <code>X-Market: IN</code>, l'autre avec le locale de l'interface, <code>fr-FR</code>. Le détail suivait la langue du téléphone, pas le marché du séjour — deux mondes pour le même écran. Vérification systématique avec Rewrite : pour chaque écran, l'en-tête marché doit être présent et identique.</span></div>
+      <div class="row"><b>Leçon</b><span>Sur un produit multi-pays, chaque appel porte la preuve de son marché. J'ai ajouté cette vérification en revue de capture systématique — c'est invisible quand on ne regarde que les écrans.</span></div>
+    </div>
+
+    <div class="bug">
+      <h3>8 · Le service mort plutôt que malade (BforBank)</h3>
+      <div class="badges"><span class="badge demo">exemple travaillé</span><span class="badge ios">iOS</span><span class="badge p2">résilience</span><span class="badge">blackhole</span></div>
+      <div class="row"><b>Scénario</b><span>Le back de la carte virtuelle est en maintenance réelle pendant la recette. Plutôt que d'annuler la session, Blackhole sur <code>/v1/virtual-cards/*</code> : toutes les connexions sont rejetées. Deux écrans de l'appli ne géraient ni l'un ni l'autre : l'un affichait une page blanche, l'autre bouclait un indicateur de chargement. L'erreur 500 « propre » que le back envoyait d'habitude cachait ces deux trous de résilience — une erreur, aussi moche soit-elle, est une information ; une connexion rejetée, non.</span></div>
+      <div class="row"><b>Leçon</b><span>Tester « la dépendance tombe » et non seulement « la dépendance répond mal » : ça se fait sans attendre une vraie panne, et sans les déployer.</span></div>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <section id="maquette">
+    <h2 class="sec"><span class="n">05</span> À quoi ressemble la scène — maquette fidèle d'une session</h2>
+    <p style="font-size:.9rem;color:var(--muted);max-width:70ch">Reconstitution HTML/CSS d'une session Charles sur le parcours du §3 : à gauche l'arbre de session, à droite le détail, en bas le breakpoint qui tranche front/back. De quoi décrire l'outil de mémoire sans écran.</p>
+    <div class="mock" role="img" aria-label="Maquette de l'interface de Charles Proxy pendant la démo : arbre de session à gauche, détail JSON à droite, barre de breakpoint en bas">
+      <div class="win-bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span class="t">Charles — session : BforBank staging · iPhone 16 (iOS 18.2)</span></div>
+      <div class="toolbar">
+        <i class="on">● Recording</i><i>Clear</i><i>Focus</i><i>SSL ∙ 3 hosts</i><i class="on">Throttle 3G Edge</i><i>Breakpoints ∙ 1</i><i>Blackhole ∙ 0</i><i>External View</i>
+      </div>
+      <div class="cols">
+        <div class="tree">
+          <div class="root">▾ chls.pro/ssl</div>
+          <div class="root">▾ api.bforbank-staging.fr</div>
+          <div>&nbsp;&nbsp;<span class="m">GET</span> /v1/accounts <span class="st">200 · 214 ms</span></div>
+          <div>&nbsp;&nbsp;<span class="m">POST</span> /auth/login <span class="st">200 · 340 ms</span></div>
+          <div>&nbsp;&nbsp;<span class="m post">POST</span> /v1/…/transfers <span class="st">201 · 402 ms</span></div>
+          <div>&nbsp;&nbsp;<span class="m">GET</span> /v1/transfers?status=scheduled</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="st">200 · 198 ms</span></div>
+          <div>&nbsp;&nbsp;<span class="sel"><span class="m">GET</span> /v1/transfers/TR-4821</span></div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="st">‖ breakpoint retour</span></div>
+          <div>&nbsp;&nbsp;<span class="m">GET</span> /v1/accounts <span class="cache">(from disk cache)</span></div>
+          <div>&nbsp;&nbsp;<span class="m">GET</span> /v1/beneficiaries <span class="st">200 · 150 ms</span></div>
+          <div class="root">▸ cdn.bforbank-staging.fr</div>
+          <div class="root">▸ firebase-settings.crashlytics.com</div>
+        </div>
+        <div class="detail">
+          <div class="tabs"><b>Response</b><span>Content</span><span>Headers</span><span>Query</span><span>JSON View</span><span>Chips</span></div>
+          <div class="kv"><i>protocol</i>HTTP/2 &nbsp; <i>status</i><b>200 OK</b> &nbsp; <i>duration</i>198 ms</div>
+          <div class="kv"><i>content-type</i>application/json; charset=utf-8</div>
+          <div class="json">{<br>
+          &nbsp;&nbsp;"id": "TR-4821",<br>
+          &nbsp;&nbsp;"amount": <span class="bad">"12.5"</span>&nbsp;&nbsp;<span style="color:#7a8b93">← chaîne, 1 décimale : l'écran d'édition fabriquera 12,500,00</span><br>
+          &nbsp;&nbsp;"currency": "EUR",<br>
+          &nbsp;&nbsp;"executionDate": "2026-12-31",<br>
+          &nbsp;&nbsp;"status": "scheduled"<br>
+          }</div>
+        </div>
+      </div>
+      <div class="bp">
+        <b>‖ Breakpoint — Response : GET /v1/transfers/TR-4821</b>
+        <span>édition <code style="background:#fff;border:1px solid #d9b877;border-radius:4px;padding:0 .3rem">"amount": "0.00"</code></span>
+        <span class="spacer"></span>
+        <span class="btn go">Exécuter</span><span class="btn">Exécuter tout</span><span class="btn">Abandon</span>
+      </div>
+      <div class="throttle">
+        <b>Throttle :</b> 3G Edge <span style="color:#7a8b93">latence 800 ms</span> <span style="color:#7a8b93">paquets perdus 20 %</span> <span class="sl"></span> <span>bande 64 kbit/s</span>
+        <span style="margin-left:auto;color:#7a8b93">External View ▸ http://192.168.1.42:8888</span>
+      </div>
+    </div>
+    <p style="font-size:.84rem;color:var(--dim)">Ce qu'on lit d'un coup d'œil : les trois formats du même montant, le GET/accounts sans réseau, et le breakpoint en attente. En entretien, décris cette image plutôt que l'outil : « d'un côté l'écran, de l'autre le contrat, et je les fais parler ».</p>
+  </section>
+
+  <!-- ================================================================ -->
+  <section id="us">
+    <h2 class="sec"><span class="n">06</span> Découper une US en cas Charles — le geste qui rassure</h2>
+    <div class="card-pad">
+      <div class="us" style="border-left:3px solid var(--teal);padding-left:.9rem;margin-bottom:.8rem">
+        <b style="font-size:.9rem">US BforBank — virement programmé</b>
+        <p style="font-size:.88rem;color:var(--muted);margin:.25rem 0 0">Comme au §3, avec ses trois critères et leurs cas.</p>
+      </div>
+      <div class="tscroll"><table class="us-table">
+        <thead><tr><th>Critère d'acceptation</th><th>Cas nominal (IH)</th><th>Cas vu avec Charles</th></tr></thead>
+        <tbody>
+          <tr><td><b>Montant affiché = montant exécuté</b></td><td>Saisir 12,50 → confirmation « 12,50 € »</td><td>Body <code>"12.5"</code> vs écran ; édition &gt; 999,99 € (bug §3) ; breakpoint <code>"0.00"</code> pour trancher front/back</td></tr>
+          <tr><td><b>Dates limites acceptées</b></td><td>31/12 passe, 30/02 refusé</td><td>Breakpoint : <code>executionDate</code> d'hier accepté par l'API ? 29/02 sur année non bissextile ?</td></tr>
+          <tr><td><b>Confirmation fidèle</b></td><td>Le récap annonce le bon pair montant/date</td><td>Compare les deux mondes à chaque étape ; <code>GET</code> du détail peut mentir même si le <code>POST</code> était juste</td></tr>
+          <tr><td><b>Réseau dégradé (transverse)</b></td><td>—</td><td>Throttle : timeout explicite, pas de doublon au retry (cf. Accor §5)</td></tr>
+          <tr><td><b>Sécurité (transverse)</b></td><td>Montant négatif refusé au clavier</td><td>Breakpoint : le négatif doit mourir côté <b>serveur</b> (cf. §2) ; la release pinne son TLS (cf. §3)</td></tr>
+        </tbody>
+      </table></div>
+      <div class="tscroll"><table class="us-table" style="margin-top:.4rem">
+        <thead><tr><th>US Accor — recherche multi-marché</th><th>Cas nominal (IH)</th><th>Cas vu avec Charles</th></tr></thead>
+        <tbody>
+          <tr><td><b>Prix dans la devise du marché</b></td><td>Recherche Paris → EUR</td><td>Recherche Goa → INR partout ; Rewrite du marché : chaque appel porte le bon <code>X-Market</code> (cf. §7)</td></tr>
+          <tr><td><b>Tarifs non garantis après latence</b></td><td>—</td><td>Throttle : péremption signalée, pas de prix fantôme après 22 s (cf. §4)</td></tr>
+          <tr><td><b>Une nuit, un dossier</b></td><td>—</td><td>Repeat avec retry : idempotence conservée côté client (cf. §5)</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <section id="mock">
+    <h2 class="sec"><span class="n">07</span> Les états qu'on ne peut pas attendre — Map Local, Rewrite, Blackhole</h2>
+    <div class="grid2">
+      <div class="card-pad">
+        <b style="font-size:.95rem">Map Local : l'API pas prête, l'IH prête</b>
+        <p style="font-size:.87rem;color:var(--muted);line-height:1.65;margin:.4rem 0 0">Le back du compte à terme est en retard de trois semaines ? Le contrat d'API est signé. J'écris la réponse du contrat dans un fichier, Map Local sur <code>GET /v1/term-accounts</code>, et je teste l'écran maintenant — pas quand le back aura fini. Quatre fichiers, quatre états : normal, vide, gelé (saisie AT), erreur 500. Quand le vrai branchera, je retire la règle et rejoue la même grille de tests.</p>
+<pre class="code"><span class="c">// term-accounts.gelé.json — servi par Map Local</span>
+{
+  <span class="k">"accounts"</span>: [{
+    <span class="k">"type"</span>: <span class="s">"COMpte_A_TERME"</span>,
+    <span class="k">"status"</span>: <span class="s">"GELAISIE_AT"</span>,
+    <span class="k">"blockedReason"</span>: <span class="s">"SAISIE_AT"</span>,
+    <span class="k">"balance"</span>: <span class="s">"4 200.00"</span>
+  }]
+}</pre>
+        <p style="font-size:.84rem;color:var(--dim);line-height:1.6;margin:.4rem 0 0">L'état « compte gelé sur saisie administrative » n'existe pas en staging et n'existera jamais : c'est un hasard de la vie du client. Avec un fichier, il existe quand je veux — c'est exactement ça, la valeur du mock.</p>
+      </div>
+      <div class="card-pad">
+        <b style="font-size:.95rem">Rewrite &amp; Blackhole : la panne programmée</b>
+        <p style="font-size:.87rem;color:var(--muted);line-height:1.65;margin:.4rem 0 0"><b style="color:var(--text)">Rewrite</b> : « sur chaque réponse <code>/accounts</code>, remplacer <code>maxOverdraft</code> par <code>null</code> » — tester en dix secondes ce que l'IHM fait quand un champ du contrat disparaît (et l'appli ne prévoit rien, ou plante).</p>
+        <p style="font-size:.87rem;color:var(--muted);line-height:1.65;margin:.5rem 0 0"><b style="color:var(--text)">Blackhole</b> : le service disparaît (connexion rejetée), distinct du 500 (réponse d'erreur propre). La page blanche du §8 n'est apparue qu'au blackhole.</p>
+        <p style="font-size:.87rem;color:var(--muted);line-height:1.65;margin:.5rem 0 0"><b style="color:var(--text)">Discipline</b> : toute règle active est annotée dans la session et retirée avant le re-test — une anomalie découverte sous Map Local n'existe pas tant qu'elle n'a pas été rejouée sans le mock. Le mock est une prothèse, pas un environnement.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <section id="entretien">
+    <h2 class="sec"><span class="n">08</span> « Parlez-moi Charles Proxy » — les six questions qui viennent</h2>
+    <div class="qa-mini"><details><summary>Comment fonctionne Charles, en une minute ?</summary><div class="a">
+      <span class="accro">« C'est un proxy local : le téléphone pointe dessus, il signe de faux certificats pour lire le HTTPS, et il offre quatre familles de pouvoirs — observer, modifier, simuler, prouver. »</span>
+      <ul style="margin:.4rem 0 0;padding-left:1.1rem;color:var(--muted);line-height:1.65">
+        <li><b>Observer</b> : arbre de session, focus, détail requête/réponse, durées.</li>
+        <li><b>Modifier</b> : breakpoints (manuel), rewrite (règles), Map Local/Remote (servir ailleurs).</li>
+        <li><b>Simuler</b> : throttle, blackhole, pannes de dépendance.</li>
+        <li><b>Prouver</b> : sessions .chls, HAR, External View partagée, tout s'archive dans le ticket.</li>
+      </ul>
+    </div></details></div>
+    <div class="qa-mini"><details><summary>Vous capturez du HTTPS sur iPhone, concrètement ?</summary><div class="a">
+      <span class="accro">« Même Wi-Fi, proxy manuel sur mon Mac, certificat téléchargé via chls.pro/ssl, et l'étape que tout le monde oublie : validation complète dans Général ▸ Infos. »</span>
+      Si ça ne décode pas : SSL Proxying du domaine, profil non approuvé, ou pinning de l'appli (build de debug). Nommer l'étape oubliée prouve que l'on a monté soi-même la config.
+    </div></details></div>
+    <div class="qa-mini"><details><summary>Et sur Android, c'est pareil ?</summary><div class="a">
+      <span class="accro">« Non : depuis Android 7, l'appli doit accepter les certificates utilisateur — c'est une décision de sécurité, pas un caprice du proxy. »</span>
+      <ul style="margin:.4rem 0 0;padding-left:1.1rem;color:var(--muted);line-height:1.65">
+        <li>Build de debug avec <code>network_security_config</code> faisant confiance au magasin utilisateur, sinon émulateur rooté avec CA système.</li>
+        <li>Je distingue trois états : capture réussie, pinning (rejet voulu — test de sécurité), montage cassé. Je sais dire dans lequel je suis.</li>
+      </ul>
+    </div></details></div>
+    <div class="qa-mini"><details><summary>Différence entre Rewrite et Map Local ?</summary><div class="a">
+      <span class="accro">« Rewrite modifie une réponse qui existe ; Map Local invente une réponse qui n'existe pas. »</span>
+      Rewrite pour neutraliser un champ en série ; Map Local pour tester un état absent de la staging (saisie AT, contrat pas implémenté). Les deux se documentent et se retirent — une capture sous règle ne prouve rien par elle-même.
+    </div></details></div>
+    <div class="qa-mini"><details><summary>Racontez-moi un bug trouvé grâce à Charles.</summary><div class="a">
+      <span class="accro">Prendre le vrai vécu (✎), charpenté comme au §3 : symptôme écran → ce que la capture a ajouté → verdict front/back → trace au ticket → re-test.</span>
+      <p style="margin:.3rem 0 0;color:var(--dim)">✎ <b>à personnaliser</b> : choisir l'anecdote réelle maintenant. Si le souvenir précis manque, reprendre la démo §3 en disant « chez Accor, sur un parcours de paiement, j'ai eu le même type de divergence écran/contrat » — mais sans faire croire à un chiffre qui n'existe pas.</p>
+    </div></details></div>
+    <div class="qa-mini"><details><summary>Pourquoi Charles et pas Wireshark ?</summary><div class="a">
+      <span class="accro">« Wireshark observe le réseau, Charles observe le contrat. »</span>
+      Sur du HTTPS sans clés de session, Wireshark ne voit pas le corps applicatif, et un téléphone n'offre pas ses clés. Charles, lui, est dans la boucle de confiance par design — et il laisse modifier, pas seulement regarder. Pour creuser plus bas (DNS, TCP, TLS), je sais que l'équipe réseau a Wireshark : mon poste s'arrête à la limite HTTP.
+    </div></details></div>
+  </section>
+
+  <!-- ================================================================ -->
+  <section id="memo">
+    <h2 class="sec"><span class="n">09</span> Mémo — six lignes, dans le taxi</h2>
+    <div class="memo6"><ul>
+      <li><b>Proxy man in the middle</b> : le téléphone pointe sur mon Mac, Charles décode le HTTPS — observer, modifier, simuler, prouver.</li>
+      <li><b>iOS</b> : chls.pro/ssl + validation complète du certificat. <b>Android 7+</b> : debug + network_security_config, sinon CONNECT vides.</li>
+      <li><b>Breakpoint sur la réponse</b> = le juge de paix front/back. Une modification, une seconde, un verdict.</li>
+      <li><b>Validation d'IHM sans miroir serveur</b> = faille : montant négatif par breakpoint, je le teste.</li>
+      <li><b>Map Local</b> pour l'état inexistant (saisie AT), <b>Blackhole</b> pour la panne, <b>Throttle</b> pour l'aéroport.</li>
+      <li><b>La capture va dans le ticket.</b> Une anomalie sans preuve archivable est une opinion.</li>
+    </ul></div>
+    <div class="tool-foot">
+      <span>Fiche liée :</span>
+      <a href="postman.html">Postman — collections, environnements, tests, mock, Newman</a>
+      <a href="index.html">Retour au dossier complet</a>
+      <span style="margin-left:auto">Exemples marqués « travaillé » = scénarios de démonstration. Les ✎ restent à remplacer par du vécu.</span>
+    </div>
+  </section>
+</div>
+</body>
+</html>
