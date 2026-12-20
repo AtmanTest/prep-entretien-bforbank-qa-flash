@@ -63,6 +63,7 @@ try {
   await page.click('#pitch-tabs [data-p="accor"]');
   ok(await page.evaluate(() => [...document.querySelectorAll(".pitch.on .speak")].some(s => s.textContent.includes("Accor : les applis de réservation"))), "pitch Accor : accroche 30 s en tête");
   await page.click('#pitch-tabs [data-p="intro"]');
+  ok(await page.evaluate(() => [...document.querySelectorAll(".pitch.on .speak")].some(s => s.textContent.includes("Je suis Thasin Jahangir, ingénieur QA")) && document.querySelector(".pitch.on").textContent.includes("Introduction 20 secondes")), "présentation : intro 20 s en tête du pitch");
   ok(await page.evaluate(() => [...document.querySelectorAll(".pitch.on .speak")].some(s => s.textContent.includes("Retenez trois mots : web, mobile, API"))), "présentation 1 min : version rythmée");
 
   // flashcards Leitner : révéler, classer, progression
@@ -92,6 +93,15 @@ try {
   await page.reload({ waitUntil: "load" });
   ok(await page.evaluate(() => document.documentElement.getAttribute("data-theme")) === "light", "thème persiste au rechargement");
   ok(await page.inputValue("#todos-list textarea >> nth=0") === "Réponse de test.", "placeholder survit au rechargement");
+
+  // onglet écoute par cœur
+  await page.click('#trainer-modes [data-mode="audio"]');
+  await page.waitForSelector(".audio-row audio", { timeout: 5000 });
+  ok(await page.locator(".audio-row audio").count() >= 90, "audio : 90 pistes minimum listées");
+  ok(await page.evaluate(() => { const g = document.querySelectorAll(".audio-group"); return g.length >= 8 && g[0].textContent === "Structure de l'entretien, minute par minute"; }), "audio : huit groupes, film de l'entretien en tête");
+  ok(await page.evaluate(() => [...document.querySelectorAll(".audio-group")].some(gr => gr.textContent.includes("Questions à poser")) && [...document.querySelectorAll(".audio-group")].some(gr => gr.textContent.includes("Checklist et pièges")) && [...document.querySelectorAll(".audio-group")].some(gr => gr.textContent.includes("Scripts complets des missions"))), "audio : groupes questions à poser, scripts de mission, checklist");
+  await page.click('#trainer-modes [data-mode="cards"]');
+  ok(await page.evaluate(() => !document.querySelector("#cards-panel").hidden), "audio : retour flashcards propre");
 
   // examen blanc
   await page.click('#trainer-modes [data-mode="exam"]');

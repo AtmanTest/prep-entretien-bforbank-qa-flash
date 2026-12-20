@@ -6,7 +6,9 @@
   "scripts": {
     "validate": "node scripts/validate.mjs",
     "test": "node tests/site.test.mjs",
-    "pdf": "node scripts/make-pdf.mjs"
+    "pdf": "node scripts/make-pdf.mjs",
+    "audio:jobs": "node scripts/make-audio-jobs.mjs",
+    "audio:site": "node scripts/make-audio-site.mjs"
   },
   "repository": {
     "type": "git",

@@ -1,5 +1,47 @@
 [
  {
+  "id": "i0-intro-20s",
+  "group": "Structure de l'entretien, minute par minute",
+  "label": "Introduction 20 secondes (format court)",
+  "file": "i0-intro-20s.mp3"
+ },
+ {
+  "id": "f01-etape",
+  "group": "Structure de l'entretien, minute par minute",
+  "label": "01 · Tour de table (20 s)",
+  "file": "f01-etape.mp3"
+ },
+ {
+  "id": "f02-etape",
+  "group": "Structure de l'entretien, minute par minute",
+  "label": "02 · Le client présente le projet (5–10 min)",
+  "file": "f02-etape.mp3"
+ },
+ {
+  "id": "f03-etape",
+  "group": "Structure de l'entretien, minute par minute",
+  "label": "03 · Tes questions sur le projet (3–4 min)",
+  "file": "f03-etape.mp3"
+ },
+ {
+  "id": "f04-etape",
+  "group": "Structure de l'entretien, minute par minute",
+  "label": "04 · Ta présentation (1 min + 5 min + 5 min)",
+  "file": "f04-etape.mp3"
+ },
+ {
+  "id": "f05-etape",
+  "group": "Structure de l'entretien, minute par minute",
+  "label": "05 · Questions / réponses (15–20 min)",
+  "file": "f05-etape.mp3"
+ },
+ {
+  "id": "f06-etape",
+  "group": "Structure de l'entretien, minute par minute",
+  "label": "06 · Conclusion et questions finales (1–2 min)",
+  "file": "f06-etape.mp3"
+ },
+ {
   "id": "p1-presentation-1min",
   "group": "Les six pitchs à réciter",
   "label": "1 · Présentation 1 min — les trois époques",
@@ -42,6 +84,42 @@
   "file": "p6-conclusion-45s.mp3"
  },
  {
+  "id": "e4-produits",
+  "group": "Les six pitchs à réciter",
+  "label": "e4-produits",
+  "file": "e4-produits.mp3"
+ },
+ {
+  "id": "e5-produits",
+  "group": "Les six pitchs à réciter",
+  "label": "e5-produits",
+  "file": "e5-produits.mp3"
+ },
+ {
+  "id": "s1-accor-script",
+  "group": "Scripts complets des missions",
+  "label": "Accor — script complet (~5 min)",
+  "file": "s1-accor-script.mp3"
+ },
+ {
+  "id": "s2-bred-script",
+  "group": "Scripts complets des missions",
+  "label": "BRED — script complet (~5 min)",
+  "file": "s2-bred-script.mp3"
+ },
+ {
+  "id": "s3-oodrive-script",
+  "group": "Scripts complets des missions",
+  "label": "Oodrive — script complet (~2 min)",
+  "file": "s3-oodrive-script.mp3"
+ },
+ {
+  "id": "s4-autres-script",
+  "group": "Scripts complets des missions",
+  "label": "Missions complémentaires — le tout (~1 min 30)",
+  "file": "s4-autres-script.mp3"
+ },
+ {
   "id": "m1-regle-or-1",
   "group": "Règles d'or",
   "label": "Une idée, un exemple.",
@@ -78,40 +156,154 @@
   "file": "m1-regle-or-6.mp3"
  },
  {
+  "id": "e1-produits",
+  "group": "Épargne à connaître",
+  "label": "Produits : épargne réglementée",
+  "file": "e1-produits.mp3"
+ },
+ {
+  "id": "e2-produits",
+  "group": "Épargne à connaître",
+  "label": "Produits : épargne bancaire",
+  "file": "e2-produits.mp3"
+ },
+ {
+  "id": "e3-produits",
+  "group": "Épargne à connaître",
+  "label": "Produits : les autres",
+  "file": "e3-produits.mp3"
+ },
+ {
   "id": "m2-regle-epargne-1",
-  "group": "Épargne · règles à citer",
+  "group": "Épargne à connaître",
   "label": "Plafond de versements, hors intérêts",
   "file": "m2-regle-epargne-1.mp3"
  },
  {
   "id": "m2-regle-epargne-2",
-  "group": "Épargne · règles à citer",
+  "group": "Épargne à connaître",
   "label": "Minimum d'opération et solde plancher",
   "file": "m2-regle-epargne-2.mp3"
  },
  {
   "id": "m2-regle-epargne-3",
-  "group": "Épargne · règles à citer",
+  "group": "Épargne à connaître",
   "label": "Unicité du livret",
   "file": "m2-regle-epargne-3.mp3"
  },
  {
   "id": "m2-regle-epargne-4",
-  "group": "Épargne · règles à citer",
+  "group": "Épargne à connaître",
   "label": "Compte joint",
   "file": "m2-regle-epargne-4.mp3"
  },
  {
   "id": "m2-regle-epargne-5",
-  "group": "Épargne · règles à citer",
+  "group": "Épargne à connaître",
   "label": "Quinzaine d'intérêts",
   "file": "m2-regle-epargne-5.mp3"
  },
  {
   "id": "m2-regle-epargne-6",
-  "group": "Épargne · règles à citer",
+  "group": "Épargne à connaître",
   "label": "Dates, arrondis, devises",
   "file": "m2-regle-epargne-6.mp3"
+ },
+ {
+  "id": "m2-regle-epargne-7",
+  "group": "Épargne à connaître",
+  "label": "Virements et comptes",
+  "file": "m2-regle-epargne-7.mp3"
+ },
+ {
+  "id": "m2-regle-epargne-8",
+  "group": "Épargne à connaître",
+  "label": "Clôture du livret",
+  "file": "m2-regle-epargne-8.mp3"
+ },
+ {
+  "id": "m2-regle-epargne-9",
+  "group": "Épargne à connaître",
+  "label": "Fiscalité et IFU",
+  "file": "m2-regle-epargne-9.mp3"
+ },
+ {
+  "id": "m2-regle-epargne-10",
+  "group": "Épargne à connaître",
+  "label": "Sécurité et parcours",
+  "file": "m2-regle-epargne-10.mp3"
+ },
+ {
+  "id": "m2-regle-epargne-11",
+  "group": "Épargne à connaître",
+  "label": "Cohérence front / API / base",
+  "file": "m2-regle-epargne-11.mp3"
+ },
+ {
+  "id": "m2-regle-epargne-12",
+  "group": "Épargne à connaître",
+  "label": "Spécifique mobile",
+  "file": "m2-regle-epargne-12.mp3"
+ },
+ {
+  "id": "a1-ask",
+  "group": "Questions à poser",
+  "label": "La squad et l'organisation",
+  "file": "a1-ask.mp3"
+ },
+ {
+  "id": "a2-ask",
+  "group": "Questions à poser",
+  "label": "Le produit et la roadmap",
+  "file": "a2-ask.mp3"
+ },
+ {
+  "id": "a3-ask",
+  "group": "Questions à poser",
+  "label": "Les tests et l'outillage",
+  "file": "a3-ask.mp3"
+ },
+ {
+  "id": "a4-ask",
+  "group": "Questions à poser",
+  "label": "Coordination et communauté",
+  "file": "a4-ask.mp3"
+ },
+ {
+  "id": "a5-ask",
+  "group": "Questions à poser",
+  "label": "Le cadre de la mission",
+  "file": "a5-ask.mp3"
+ },
+ {
+  "id": "a6-ask",
+  "group": "Questions à poser",
+  "label": "Le cadre de la mission",
+  "file": "a6-ask.mp3"
+ },
+ {
+  "id": "z1-checklist-veille",
+  "group": "Checklist et pièges",
+  "label": "Checklist de la veille",
+  "file": "z1-checklist-veille.mp3"
+ },
+ {
+  "id": "z2-checklist-jour-j",
+  "group": "Checklist et pièges",
+  "label": "Checklist du jour J",
+  "file": "z2-checklist-jour-j.mp3"
+ },
+ {
+  "id": "z3-pieges",
+  "group": "Checklist et pièges",
+  "label": "Les pièges à éviter",
+  "file": "z3-pieges.mp3"
+ },
+ {
+  "id": "z4-memo-final",
+  "group": "Checklist et pièges",
+  "label": "Mémo final",
+  "file": "z4-memo-final.mp3"
  },
  {
   "id": "q-q-mobile-devices",

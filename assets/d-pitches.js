@@ -11,6 +11,11 @@ Object.assign(window.PREP, {
       when: "Étape 4 · juste après le tour de table et les questions sur le projet",
       blocks: [
         {
+          label: "Introduction 20 secondes (format court, si l’entretien est court ou si on te coupe)",
+          type: "say",
+          text: "« Je suis Thasin Jahangir, ingénieur QA. Quinze ans de test logiciel : dix ans chez un éditeur de logiciels, trois ans et demi de lead QA mobile chez Accor, trois ans de banque à la BRED. Retenez : je teste le web, le mobile et l’API. Et les règles de gestion, c’est mon métier. »"
+        },
+        {
           label: "À dire",
           type: "say",
           text: "« Mon parcours tient en trois époques. Première époque : l'éditeur. De 2007 à 2016, chez Profil Technology, près de dix ans. Je teste Witigo, le contrôle parental, sur Windows, macOS et Android. Plans de test, non-régression, support niveau 3. Deuxième époque : la structuration. De 2016 à 2019. Vinci sur SAP BPC, Visiodent dans la santé, puis Oodrive, le cloud souverain. Là, je structure la QA de trois produits. Troisième époque : la banque et le mobile. En 2019, Accor, lead QA mobile : trois ans et demi sur les applis de réservation iOS et Android, dans plus de cent pays. D'avril 2023 à mai 2026, BRED Banque Populaire : la recette d'un outil de facturation électronique. Cas de test sous Xray, contrôles SQL Oracle, en équipe agile. Retenez trois mots : web, mobile, API. Je commence par la mission la plus proche de votre besoin : Accor, le mobile ; puis BRED, la banque. »"
@@ -196,7 +201,7 @@ Object.assign(window.PREP, {
       tab: "Oodrive · si le temps",
       dur: "2 min",
       title: "Oodrive — structurer la qualité de trois produits cloud souverain",
-      when: "Étape 4 · seulement si l'entretien respire ; sinon 30 s dans l'intro",
+      when: "Étape 4 · seulement si l’entretien respire ; sinon 30 s dans l’intro",
       blocks: [
         {
           label: "Accroche à dire (20 s)",
