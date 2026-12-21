@@ -201,28 +201,3 @@ html { scroll-behavior: auto; }
   .audio-row { flex-direction: column; align-items: stretch; }
   .audio-row audio { width: 100%; max-width: none; }
 }
-
-/* ---------- restructuration « déroulé 1→6 » + audio inline ---------- */
-.step-card { border:1px solid var(--line); border-radius:16px; background:var(--card); padding:1.1rem 1.3rem; }
-.step-card .tl-time { font-family:var(--mono); font-size:.8rem; color:var(--dim); letter-spacing:.04em; }
-.step-card h3 { display:flex; align-items:baseline; gap:.55rem; font-family:var(--serif); font-weight:600; font-size:1.2rem; margin:.2rem 0 .3rem; }
-.step-card h3 span { font-family:var(--mono); font-size:.72rem; color:var(--dim); border:1px solid var(--line); border-radius:999px; padding:.06rem .5rem; }
-.step-slot, .step-card + .step-card { margin-top:.9rem; }
-.sec-num { font-variant-numeric:normal; }
-
-.ordre { margin:.4rem 0 0; padding-left:1.15rem; font-size:.9rem; color:var(--muted); line-height:1.6; }
-.ordre li { margin:.18rem 0; }
-
-.inline-audio { display:block; margin-top:.55rem; }
-.pwrap { display:inline-flex; align-items:center; gap:.6rem; flex-wrap:wrap; }
-.plabel { font-family:var(--mono); font-size:.66rem; letter-spacing:.06em; text-transform:uppercase; color:var(--dim); }
-.player { width:280px; max-width:100%; height:36px; display:block; }
-.audio-strip { display:flex; flex-wrap:wrap; gap:.7rem 1.6rem; margin-top:.8rem; }
-.audio-strip .pwrap { margin-top:0; }
-.audio-strip .inline-audio, .pitch-audio .inline-audio { margin-top:0; }
-.ask-card .inline-audio { margin:.4rem 0 .2rem; }
-.rt .inline-audio { flex-basis:100%; }
-
-@media print {
-  .pwrap, .inline-audio, .audio-strip, .audio-list { display:none !important; }
-}

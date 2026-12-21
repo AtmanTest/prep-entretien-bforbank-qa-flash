@@ -42,7 +42,7 @@ try {
   await page.goto(BASE + "/", { waitUntil: "load" });
   await page.waitForSelector("#qa-list details.qa");
 
-  ok((await page.locator("#nav a").count()) === 12, "nav : 12 entrées (6 étapes + 6 annexes)");
+  ok((await page.locator("#nav a").count()) === 9, "nav : 9 sections");
   ok((await page.locator("#qa-list details.qa").count()) === 46, "46 questions rendues");
   ok((await page.locator("#todos-list textarea").count()) === 8, "8 champs ✎ rendus");
   ok((await page.locator("#mapping table tbody tr").count()) >= 25, "mapping complet");
@@ -94,23 +94,15 @@ try {
   ok(await page.evaluate(() => document.documentElement.getAttribute("data-theme")) === "light", "thème persiste au rechargement");
   ok(await page.inputValue("#todos-list textarea >> nth=0") === "Réponse de test.", "placeholder survit au rechargement");
 
-  // structure : les six étapes du déroulé dans l'ordre, puis les annexes A–F
-  ok(await page.evaluate(() => [...document.querySelectorAll("main .section")].map(s => s.id).join(",")) ===
-    "t1-tour,t2-projet,t3-questions,t4-presentation,t5-qr,t6-conclusion,a-poste,a-epargne,a-infos,a-entrainement,a-checklist,a-livre",
-    "sections dans l'ordre de la fiche : 1→6 puis A→F");
-  ok(await page.evaluate(() => [1, 2, 3, 4, 5, 6].every(i => document.querySelector("#step-" + i + " .step-card"))), "les 6 étapes du film sont logées dans leurs sections");
-  ok(await page.evaluate(() => document.querySelector("#t20-box .say").textContent.includes("Je suis Thasin Jahangir, ingénieur QA")), "étape 1 : le texte des 20 secondes");
-  ok(await page.evaluate(() => document.querySelector("#conclusion-box").textContent.includes("Je peux le refaire chez vous")), "étape 6 : la conclusion complète");
-  ok(await page.evaluate(() => document.querySelectorAll("#t4-presentation #pitch-tabs .tab").length === 5), "étape 4 : intro + 4 missions en onglets");
-
-  // audio inline partout, plus d'onglet séparé
-  await page.waitForSelector("audio.player", { timeout: 5000 });
-  ok(await page.locator("audio.player").count() >= 90, "audio : 90+ lecteurs branchés dans le déroulé");
-  ok(await page.evaluate(() => document.querySelectorAll('a[href="#a-livre"], #a-livre').length >= 2 && !document.querySelector('#trainer-modes [data-mode="audio"]')), "audio : plus d'onglet séparé, annexes liées");
-  ok(await page.evaluate(() => [...document.querySelectorAll("audio.player")].filter(a => a.src.includes("/livre/")).length === 11), "audio : livre complet (intégrale + 10 chapitres)");
-  ok(await page.evaluate(() => !!document.querySelector("#step-1 audio.player, #step-1 [data-audio]") && !!document.querySelector("#t20-box audio.player")), "audio : collé à l'étape 1 et aux 20 secondes");
-  await page.click("details.qa summary");
-  ok(await page.evaluate(() => !!document.querySelector("details.qa[open] audio.player")), "audio : un lecteur dans chaque fiche question/réponse");
+  // onglet écoute par cœur
+  await page.click('#trainer-modes [data-mode="audio"]');
+  await page.waitForSelector(".audio-row audio", { timeout: 5000 });
+  ok(await page.locator(".audio-row audio").count() >= 90, "audio : 90 pistes minimum listées");
+  ok(await page.evaluate(() => { const g = document.querySelectorAll(".audio-group"); return g.length >= 9 && g[0].textContent === "Version complète du site · livre audio"; }), "audio : neuf groupes, livre audio en tête");
+  ok(await page.evaluate(() => [...document.querySelectorAll(".audio-row audio")].filter(a => a.src.includes("/livre/")).length === 11), "audio : 11 pistes livre (intégrale + 10 chapitres)");
+  ok(await page.evaluate(() => [...document.querySelectorAll(".audio-group")].some(gr => gr.textContent.includes("Questions à poser")) && [...document.querySelectorAll(".audio-group")].some(gr => gr.textContent.includes("Checklist et pièges")) && [...document.querySelectorAll(".audio-group")].some(gr => gr.textContent.includes("Scripts complets des missions"))), "audio : groupes questions à poser, scripts de mission, checklist");
+  await page.click('#trainer-modes [data-mode="cards"]');
+  ok(await page.evaluate(() => !document.querySelector("#cards-panel").hidden), "audio : retour flashcards propre");
 
   // examen blanc
   await page.click('#trainer-modes [data-mode="exam"]');

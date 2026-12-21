@@ -72,53 +72,16 @@
      NAV
      ===================================================================== */
   var SECTIONS = [
-    { id: "t1-tour", n: "1", label: "Tour de table · 20 s" },
-    { id: "t2-projet", n: "2", label: "Le client présente" },
-    { id: "t3-questions", n: "3", label: "Tes questions" },
-    { id: "t4-presentation", n: "4", label: "Ta présentation" },
-    { id: "t5-qr", n: "5", label: "Questions / réponses" },
-    { id: "t6-conclusion", n: "6", label: "Conclusion" },
-    { id: "a-poste", n: "A", label: "Annexe · poste décodé" },
-    { id: "a-epargne", n: "B", label: "Annexe · épargne" },
-    { id: "a-infos", n: "C", label: "Annexe · ton dossier" },
-    { id: "a-entrainement", n: "D", label: "Annexe · entraînement" },
-    { id: "a-checklist", n: "E", label: "Annexe · checklist" },
-    { id: "a-livre", n: "F", label: "Annexe · livre audio" }
+    { id: "deroule", n: "01", label: "Déroulé de l'entretien" },
+    { id: "poste", n: "02", label: "Le poste décodé" },
+    { id: "pitchs", n: "03", label: "Pitchs à l'oral" },
+    { id: "questions", n: "04", label: "Questions / réponses" },
+    { id: "poser", n: "05", label: "Tes questions au client" },
+    { id: "epargne", n: "06", label: "Épargne & BforBank" },
+    { id: "mes-infos", n: "07", label: "Complète ton dossier" },
+    { id: "entrainement", n: "08", label: "Entraînement" },
+    { id: "checklist", n: "09", label: "Checklist & pièges" }
   ];
-
-  /* =====================================================================
-     AUDIO — lecteurs inline branchés sur le manifest
-     ===================================================================== */
-  var AUDIOFILE = {};
-  var AUDIO_READY = false;
-  function mountAudio() {
-    $$("[data-audio]").forEach(function (ph) {
-      if (ph.dataset.done) return;
-      if (!AUDIO_READY) return;
-      var id = ph.dataset.audio;
-      var file = AUDIOFILE[id];
-      ph.dataset.done = "1";
-      if (!file) { ph.remove(); return; }
-      var lab = ph.getAttribute("data-label");
-      var wrap = document.createElement("span");
-      wrap.className = "pwrap";
-      wrap.innerHTML = (lab ? '<span class="plabel">' + esc(lab) + "</span>" : "") +
-        '<audio class="player" controls preload="none" src="assets/audio/' + file.split("/").map(encodeURIComponent).join("/") + '"></audio>';
-      ph.replaceWith(wrap);
-    });
-  }
-  function loadAudio() {
-    fetch("assets/audio/manifest.json").then(function (r) {
-      return r.ok ? r.json() : Promise.reject(new Error("manifest"));
-    }).then(function (man) {
-      man.forEach(function (x) { AUDIOFILE[x.id] = x.file; });
-      AUDIO_READY = true;
-      mountAudio();
-    }).catch(function () {
-      AUDIO_READY = true; // manifest absent (file://) : les placeholders disparaissent proprement
-      mountAudio();
-    });
-  }
 
   function renderNav() {
     var nav = $("#nav");
@@ -156,64 +119,30 @@
       '<span class="pill is-amber">Taux & plafonds vérifiés le ' + m.updated + '</span>'
     ].join("");
     $("#rules").innerHTML = P.tldr.map(function (r, i) {
-      return '<div class="rule"><span class="k">0' + (i + 1) + '</span><b>' + r.t + '</b><span>' + r.d + '</span><span class="inline-audio" data-audio="m1-regle-or-' + (i + 1) + '" data-label="Écouter la règle"></span></div>';
+      return '<div class="rule"><span class="k">0' + (i + 1) + '</span><b>' + r.t + '</b><span>' + r.d + '</span></div>';
     }).join("");
   }
 
   /* =====================================================================
      DÉROULÉ
      ===================================================================== */
-  /* Chaque étape du film vit désormais dans SA section (1 à 6), pas dans une
-     timeline à part : la page se lit dans l'ordre du déroulé. */
   function renderSteps() {
-    P.steps.forEach(function (s) {
-      var host = document.getElementById("step-" + parseInt(s.n, 10));
-      if (!host) return;
-      var html = '<article class="tl-item step-card">' +
+    $("#steps").innerHTML = P.steps.map(function (s) {
+      var html = '<article class="tl-item">' +
         '<div class="tl-time">' + s.dur + '<small>' + s.when + '</small></div>' +
         '<div class="tl-body">' +
           '<h3><span>' + s.n + '</span>' + s.title + '</h3>' +
           '<p class="tl-goal">' + s.goal + '</p>';
-      if (s.say && s.n !== "06") html += '<div class="speak">' + s.say + '</div>'; // l'étape 6 a déjà sa conclusion parlée au-dessus
-      if (s.notes) html += '<div class="minibox"><b>À noter pendant qu\'il parle</b><ul>' + (s.notes || []).map(function (n) { return '<li>' + n + '</li>'; }).join("") + '</ul></div>';
-      if (s.askTop) html += '<div class="pblock"><h4>Les questions à poser (tes 6 préférées)</h4><ul>' + (s.askTop || []).map(function (q) { return '<li>' + q + '</li>'; }).join("") + '</ul></div>';
-      if (s.blocks && s.n !== "04") html += '<div class="pblock"><h4>Le plan</h4><ul>' + (s.blocks || []).map(function (q) { return '<li>' + q + '</li>'; }).join("") + '</ul></div>'; // l'étape 4 affiche déjà la liste de la fiche
+      if (s.say) html += '<div class="speak">' + s.say + '</div>';
+      if (s.notes) html += '<div class="minibox"><b>À noter pendant qu\'il parle</b><ul>' + s.notes.map(function (n) { return '<li>' + n + '</li>'; }).join("") + '</ul></div>';
+      if (s.askTop) html += '<div class="pblock"><h4>Les questions à poser (tes 6 préférées)</h4><ul>' + s.askTop.map(function (q) { return '<li>' + q + '</li>'; }).join("") + '</ul></div>';
+      if (s.blocks) html += '<div class="pblock"><h4>Le plan</h4><ul>' + s.blocks.map(function (q) { return '<li>' + q + '</li>'; }).join("") + '</ul></div>';
       html += '<div class="tl-grid">' +
         '<div class="minibox"><b>Ce qu\'ils évaluent</b><p>' + s.eval + '</p></div>' +
-        '<div class="minibox"><b>Conseils de passage</b><ul>' + (s.tips || []).map(function (t) { return '<li>' + t + '</li>'; }).join("") + '</ul></div>' +
-      '</div>' +
-      '<span class="inline-audio" data-audio="f' + s.n + '-etape" data-label="Écouter cette étape"></span>' +
-      '</div></article>';
-      host.innerHTML = html;
-    });
-    // L'intro 20 secondes vit dans la section 1 : texte exact du pitch.
-    var box = $("#t20-box");
-    if (box) {
-      var intro = P.pitches.filter(function (p) { return p.id === "intro"; })[0];
-      var vingt = intro && (intro.blocks || []).filter(function (b) { return b.type === "say" && /^Introduction 20/.test(b.label || ""); })[0];
-      if (vingt) {
-        box.innerHTML = '<h4 class="mini">Les 20 secondes à dire — texte exact</h4>' +
-          '<div class="speak say">' + vingt.text + '</div>' +
-          '<span class="inline-audio" data-audio="i0-intro-20s" data-label="Écouter, puis redire sans l\'écran"></span>';
-      }
-    }
-    // La conclusion vit dans la section 6.
-    var cbox = $("#conclusion-box");
-    if (cbox) {
-      var conc = P.pitches.filter(function (p) { return p.id === "conclusion"; })[0];
-      if (conc) {
-        var ch = '<article class="pitch on" id="p-conclusion">' +
-          '<div class="pitch-head"><h3>' + conc.title + '</h3><span class="dur">' + conc.dur + '</span><span class="when">' + conc.when + '</span></div>';
-        (conc.blocks || []).forEach(function (b) {
-          ch += '<div class="pblock"><h4>' + b.label + '</h4>';
-          if (b.type === "say") ch += '<div class="speak say">' + b.text + '</div>';
-          else if (b.type === "list") ch += '<ul>' + b.items.map(function (it) { return '<li>' + it + '</li>'; }).join("") + '</ul>';
-          ch += '</div>';
-        });
-        ch += '<span class="inline-audio" data-audio="p6-conclusion-45s" data-label="Écouter la conclusion"></span></article>';
-        cbox.innerHTML = ch;
-      }
-    }
+        '<div class="minibox"><b>Conseils de passage</b><ul>' + s.tips.map(function (t) { return '<li>' + t + '</li>'; }).join("") + '</ul></div>' +
+      '</div></div></article>';
+      return html;
+    }).join("");
   }
 
   /* =====================================================================
@@ -255,23 +184,12 @@
   /* =====================================================================
      PITCHS
      ===================================================================== */
-  /* Étapes 4 et 6 du déroulé : l'intro 1 minute et les missions. La conclusion
-     a sa propre section (rendue par renderSteps). Chaque panneau reçoit ses
-     lecteurs : accroche écoutée + script complet écouté. */
-  var PITCH_AUDIO = {
-    intro: [["p1-presentation-1min", "Écouter la présentation 1 min"]],
-    accor: [["p2-accor-30s", "Accroche 30 s"], ["p2-accor-corps", "Réussite à raconter"], ["s1-accor-script", "Script complet ~5 min"]],
-    bred: [["p3-bred-30s", "Accroche 30 s"], ["p3-bred-corps", "Réussite à raconter"], ["s2-bred-script", "Script complet ~5 min"]],
-    oodrive: [["p4-oodrive-20s", "Accroche 20 s"], ["s3-oodrive-script", "Script complet ~2 min"]],
-    autres: [["s4-autres-script", "Les trois pastilles de 30 s"]]
-  };
   function renderPitches() {
-    var list = P.pitches.filter(function (p) { return p.id !== "conclusion"; });
-    var tabs = list.map(function (p, i) {
-      return '<button class="tab" role="tab" data-p="' + p.id + '" aria-selected="' + (i === 0) + '">' + (i === 0 ? "a · " : "b · ") + p.tab + '<small>' + p.dur + '</small></button>';
+    var tabs = P.pitches.map(function (p, i) {
+      return '<button class="tab" role="tab" data-p="' + p.id + '" aria-selected="' + (i === 0) + '">' + p.tab + '<small>' + p.dur + '</small></button>';
     }).join("");
     $("#pitch-tabs").innerHTML = tabs;
-    $("#pitch-panels").innerHTML = list.map(function (p, i) {
+    $("#pitch-panels").innerHTML = P.pitches.map(function (p, i) {
       var html = '<article class="pitch' + (i === 0 ? " on" : "") + '" id="p-' + p.id + '" role="tabpanel">' +
         '<div class="pitch-head"><h3>' + p.title + '</h3><span class="dur">' + p.dur + '</span><span class="when">' + p.when + '</span></div>';
       p.blocks.forEach(function (b) {
@@ -284,10 +202,6 @@
         html += '<details class="rel"><summary>Questions de relance probables sur cette mission</summary><ul>' +
           p.relances.map(function (r) { return '<li>' + r + '</li>'; }).join("") + '</ul></details>';
       }
-      var aud = (PITCH_AUDIO[p.id] || []).map(function (a) {
-        return '<span class="inline-audio" data-audio="' + a[0] + '" data-label="' + a[1] + '"></span>';
-      }).join("");
-      if (aud) html += '<div class="audio-strip">' + aud + '</div>';
       html += '</article>';
       return html;
     }).join("");
@@ -296,7 +210,7 @@
       t.addEventListener("click", function () {
         $$("#pitch-tabs .tab").forEach(function (x) { x.setAttribute("aria-selected", "false"); });
         t.setAttribute("aria-selected", "true");
-        $$("#pitch-panels .pitch").forEach(function (p) { p.classList.toggle("on", p.id === "p-" + t.dataset.p); });
+        $$(".pitch").forEach(function (p) { p.classList.toggle("on", p.id === "p-" + t.dataset.p); });
       });
     });
   }
@@ -329,7 +243,6 @@
       '<summary><span class="qid">' + q.id.replace("q-", "").toUpperCase() + '</span><span>' + q.q + '</span></summary>' +
       '<div class="qa-body">' +
         '<div class="short"><b>Réponse en 20 secondes</b>' + q.short + '</div>' +
-        '<span class="inline-audio" data-audio="q-' + q.id + '" data-label="Écouter : question puis réponse"></span>' +
         '<ul class="points">' + q.points.map(function (p) { return '<li>' + p + '</li>'; }).join("") + '</ul>';
     if (q.example) html += '<div class="ex"><b>Ton exemple vécu</b>' + q.example + '</div>';
     if (q.trap) html += '<div class="trap"><b>Piège à éviter</b>' + q.trap + '</div>';
@@ -362,7 +275,6 @@
     wrap.innerHTML = html;
     count.textContent = list.length + " question" + (list.length > 1 ? "s" : "") + " affichée" + (list.length > 1 ? "s" : "") + " sur " + P.qa.length;
 
-    mountAudio();
     if (list.length === 1) { var d = wrap.querySelector("details"); if (d && state.query) d.open = true; }
     if (location.hash && location.hash.length > 1) {
       var target = document.getElementById(location.hash.slice(1));
@@ -376,8 +288,7 @@
   function renderAsk() {
     var html = "";
     P.ask.forEach(function (g, gi) {
-      html += '<div class="card ask-card"><h3>' + g.group + '</h3>' +
-        '<span class="inline-audio" data-audio="a' + (gi + 1) + '-ask" data-label="Écouter ce groupe"></span>';
+      html += '<div class="card ask-card"><h3>' + g.group + '</h3>';
       g.items.forEach(function (it, ii) {
         var id = "ask-" + gi + "-" + ii;
         html += '<div class="ask-item"><input type="checkbox" id="' + id + '" data-key="' + id + '"' + (state.ask[id] ? " checked" : "") + '>' +
@@ -386,7 +297,6 @@
       html += '</div>';
     });
     $("#ask-grid").innerHTML = html;
-    mountAudio();
     $$("#ask-grid input").forEach(function (cb) {
       cb.addEventListener("change", function () {
         state.ask[cb.dataset.key] = cb.checked;
@@ -401,22 +311,18 @@
      ===================================================================== */
   function renderEpargne() {
     $("#bfor-facts").innerHTML = P.epargne.bforbank.map(function (b) { return '<li>' + b + '</li>'; }).join("");
-    $("#products").innerHTML = P.epargne.products.map(function (p, pi) {
+    $("#products").innerHTML = P.epargne.products.map(function (p) {
       return '<article class="prod' + (p.bfor ? " is-bfor" : "") + '">' +
         (p.bfor ? '<span class="flag">BforBank</span>' : '') +
         '<span class="kicker">' + p.kicker + '</span>' +
         '<h4>' + p.name + '</h4>' +
         '<div class="rate">' + p.rate + '<small>' + p.rateNote + '</small></div>' +
         '<dl><dt>Plafond</dt><dd>' + p.plafond + '</dd><dt>Fiscalité</dt><dd>' + p.fiscalite + '</dd><dt>À savoir</dt><dd>' + p.note + '</dd></dl>' +
-        '<span class="inline-audio" data-audio="e' + (pi + 1) + '-produits" data-label="Écouter ce produit"></span>' +
         '</article>';
     }).join("");
-    mountAudio();
     $("#regles-test").innerHTML = P.epargne.regles.map(function (r) {
-      var n = P.epargne.regles.indexOf(r) + 1;
-      return '<div class="rt"><span class="chk">' + r.chk + '</span><b>' + r.t + '</b><span>' + r.d + '</span><span class="inline-audio" data-audio="m2-regle-epargne-' + n + '" data-label="Écouter cette règle"></span></div>';
+      return '<div class="rt"><span class="chk">' + r.chk + '</span><b>' + r.t + '</b><span>' + r.d + '</span></div>';
     }).join("");
-    mountAudio();
     $("#glossaire").innerHTML = P.epargne.glossaire.map(function (g) {
       return '<div><dt>' + g.k + '</dt><dd>' + g.v + '</dd></div>';
     }).join("");
@@ -619,17 +525,47 @@
   }
 
   function setupTrainerModes() {
-    var sec = $("#a-entrainement");
+    var sec = $("#entrainement");
     $$("#trainer-modes .tab").forEach(function (t) {
       t.addEventListener("click", function () {
         $$("#trainer-modes .tab").forEach(function (x) { x.setAttribute("aria-selected", "false"); });
         t.setAttribute("aria-selected", "true");
-        var exam = t.dataset.mode === "exam";
-        sec.classList.toggle("mode-exam", exam);
-        $("#cards-panel").hidden = exam;
-        $("#exam-panel").hidden = !exam;
-        if (!exam && examCtl.active) examCtl.stop();
+        var mode = t.dataset.mode;
+        sec.classList.toggle("mode-exam", mode === "exam");
+        $("#cards-panel").hidden = mode !== "cards";
+        $("#exam-panel").hidden = mode !== "exam";
+        var ap = $("#audio-panel");
+        if (ap) ap.hidden = mode !== "audio";
+        if (mode === "audio") renderAudioPanel();
+        if (mode !== "exam" && examCtl.active) examCtl.stop();
       });
+    });
+  }
+
+  /* =====================================================================
+     ÉCOUTER · PAR CŒUR — pistes MP3 générées hors site (Kyutai TTS)
+     ===================================================================== */
+  function renderAudioPanel() {
+    var host = $("#audio-list");
+    if (!host || host.dataset.done) return;
+    host.dataset.done = "1";
+    fetch("assets/audio/manifest.json").then(function (r) {
+      return r.ok ? r.json() : Promise.reject(new Error("pas de manifeste"));
+    }).then(function (man) {
+      var byGroup = {};
+      man.forEach(function (it) { (byGroup[it.group] = byGroup[it.group] || []).push(it); });
+      var html = "";
+      Object.keys(byGroup).forEach(function (g) {
+        html += "<h4 class=\"audio-group\">" + esc(g) + "</h4>";
+        byGroup[g].forEach(function (it) {
+          html += "<div class=\"audio-row\"><span class=\"audio-label\">" + esc(it.label) + "</span>" +
+            "<audio controls preload=\"none\" src=\"assets/audio/" + it.file.split("/").map(encodeURIComponent).join("/") + "\"></audio></div>";
+        });
+      });
+      host.innerHTML = html;
+    }).catch(function () {
+      host.dataset.done = "";
+      host.innerHTML = "<p class=\"note\">Les pistes audio se chargent depuis le site en ligne (ou un serveur local). En ouverture directe du fichier, utilise la version publiée.</p>";
     });
   }
 
@@ -914,7 +850,6 @@
      ===================================================================== */
   function init() {
     renderNav();
-    loadAudio();
     renderHero();
     renderSteps();
     renderPoste();
@@ -932,7 +867,8 @@
     $(".topbar .toggle").addEventListener("click", openSide);
     $(".scrim").addEventListener("click", closeSide);
     $$(".js-print").forEach(function (b) { b.addEventListener("click", function () { window.print(); }); });
-    $$('a[href="#a-entrainement"], a[href="#a-checklist"], a[href="#a-infos"], a[href="#a-livre"]').forEach(function (a) {
+    $('a[href="#entrainement"], a[href="#checklist"], a[href="#mes-infos"]');
+    $$('a[href="#entrainement"], a[href="#checklist"], a[href="#mes-infos"]').forEach(function (a) {
       a.addEventListener("click", function () {
         setTimeout(function () { var t = document.getElementById(a.getAttribute("href").slice(1)); if (t) t.scrollIntoView({ behavior: "smooth" }); }, 30);
       });
